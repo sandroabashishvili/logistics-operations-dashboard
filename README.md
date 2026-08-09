@@ -1,29 +1,44 @@
-# Northline Logistics Operations Dashboard
+# Logistics Operations Dashboard
 
 ![Northline Logistics Operations Dashboard](assets/images/dashboard-preview.jpg)
 
-Ein interaktives Operations-Dashboard für ein kleines Transportunternehmen. Es
-verwandelt Lade-, Touren-, Kraftstoff-, Fahrer- und Kostendaten in eine
-übersichtliche Grundlage für operative Entscheidungen.
+Ein interaktiver Portfolio-Prototyp eines maßgeschneiderten Operations- und
+BI-Dashboards. Er verwandelt realistisch strukturierte, aber simulierte
+Transport-, Touren-, Kraftstoff-, Fahrzeug- und Kostendaten in eine klare
+Grundlage für operative Entscheidungen.
 
-Das Dashboard beantwortet drei zentrale Fragen: Welche Transporte sind
-gefährdet, welche Routen sind profitabel und wo steigen die Betriebskosten?
+Das Dashboard beantwortet fünf zentrale Fragen: Welche Transporte benötigen
+Aufmerksamkeit? Welche Routen sind profitabel? Wo sind Kosten ungewöhnlich
+hoch? Wie ist der Flottenstatus? Was sollte ein Operations Manager zuerst
+prüfen?
 
 **Live-Demo:** [Dashboard öffnen](https://sandroabashishvili.github.io/logistics-operations-dashboard/)
 
+## Nutzen im Arbeitsalltag
+
+Die CSV ist nur eine mögliche Datenquelle, zum Beispiel ein Export aus Excel,
+einem TMS oder einem ERP. Das Dashboard ersetzt die wiederholte manuelle
+Auswertung mit Formeln und Pivot-Tabellen: Es verbindet operative Datensätze,
+berechnet Kennzahlen, markiert Risiken und stellt eine gefilterte
+Entscheidungs- und Berichtssicht bereit.
+
 ## Was das Projekt demonstriert
 
+- vollständig deutschsprachige Benutzeroberfläche
 - KPI-Berechnung aus realistisch strukturierten Betriebsdaten
-- Flottenauslastung und Profitabilität einzelner Routen
-- Kraftstoffkosten und Fahrereffizienz in Litern pro 100 Kilometer
-- Erkennung verspäteter und gefährdeter Transporte
+- Flottenstatus und Profitabilität einzelner Routen
+- Kraftstoffkosten und operative Fahrerübersicht
+- schwellenwertbasierte Erkennung verspäteter oder auffälliger Transporte
 - kombinierbare Filter nach Status, Route, Fahrer, Kunde, Datum und Region
-- zugängliche Ladungsauswahl mit Touren-, Margen- und Kostenanalyse
-- CSV-Import als realistischer Übergabeprozess
+- aufklappbares Transportregister mit integrierter Touren-, Margen- und Kostenanalyse
+- Tabellen mit eigener Suche, Filterung, Sortierung und 5/10/Alle-Paginierung
+- zugängliche Diagramm-Tooltips mit Kosten-, Mengen- und Vergleichswerten
+- validierter CSV-Import als realistischer Übergabeprozess
 - Export der gefilterten Ansicht als JSON-Snapshot
 - druckoptimierter Bericht für PDF oder Papier
-- responsive Desktop- und Mobile-Ansicht
+- responsive Desktop- und Mobile-Ansicht mit kompakter Navigation und mobilen Tabellenkarten
 - verständliche Leer-, Filter- und Bestätigungszustände
+- SEO-, Open-Graph-, robots- und Sitemap-Konfiguration
 
 ## Lokal ansehen
 
@@ -37,6 +52,17 @@ python3 -m http.server 8000
 
 Danach `http://127.0.0.1:8000/` öffnen.
 
+## Projekt prüfen
+
+Die Validierung benötigt keine zusätzlichen Pakete:
+
+```bash
+node tools/validate-project.mjs
+```
+
+Sie prüft Datenbeziehungen, KPI-Ausgabe, Risikoschwellen, isolierten CSV-Import,
+fehlende optionale Werte, ID-Normalisierung und sicheres HTML-Escaping.
+
 ## CSV-Import testen
 
 Die Datei [data/sample_import.csv](data/sample_import.csv) enthält einen
@@ -44,19 +70,21 @@ passenden Beispieldatensatz. Benötigte Spalten:
 
 ```text
 load_id, client_name, pickup_city, delivery_city, driver_name,
-vehicle_id, contract_price, status, fuel_cost, driver_cost,
-distance_km, pickup_date, delivery_date
+vehicle_id, contract_price, status, fuel_cost, driver_cost
 ```
 
-Importierte Einträge ersetzen die entsprechenden Demo-Datengruppen im
-Arbeitsspeicher. Der mitgelieferte Ausgangsdatensatz kann ohne Neuladen der
+Fehlende Pflichtspalten werden vor dem Import verständlich gemeldet. Importierte
+Einträge ersetzen den vollständigen Demo-Analyseumfang im Arbeitsspeicher;
+Demo-Fahrzeuge oder -Fahrer werden nicht beigemischt. Fehlende optionale Werte
+erscheinen als `Keine Daten` und werden nicht als Nullwerte interpretiert.
+Der mitgelieferte Ausgangsdatensatz kann ohne Neuladen der
 Seite wiederhergestellt werden.
 
 ## Berichte und Export
 
-- **Export Snapshot JSON** speichert sichtbaren Datenumfang, aktive Filter,
+- **JSON-Snapshot exportieren** speichert sichtbaren Datenumfang, aktive Filter,
   Kennzahlen und gefilterte Transporte.
-- **Print / Save PDF** aktiviert ein A4-Querformat und öffnet den Druckdialog
+- **Drucken / als PDF speichern** aktiviert ein A4-Querformat und öffnet den Druckdialog
   des Browsers.
 
 ## Projektstruktur
@@ -71,14 +99,19 @@ Seite wiederhergestellt werden.
 │   ├── mock_operations.json
 │   └── sample_import.csv
 ├── docs/
+├── tools/validate-project.mjs
+├── robots.txt
+├── sitemap.xml
 └── index.html
 ```
 
 ## Status und Grenzen
 
-Der aktuelle Stand ist ein abgeschlossener Portfolio-MVP mit realistischen
-Mock-Daten und clientseitigen Berechnungen. Das Projekt behauptet keine
-Live-Anbindung an ein TMS- oder ERP-System.
+Der aktuelle Stand ist ein Portfolio-MVP v1.0 in der finalen UX-Prüfung mit
+realistischen Mock-Daten und clientseitigen Berechnungen. Das Projekt behauptet keine
+Live-Anbindung und ersetzt kein TMS- oder ERP-System. Sein Zweck ist die
+Demonstration einer fokussierten, unternehmensspezifischen Analyse- und
+Entscheidungssicht auf vorhandene operative Daten.
 
 Eine nächste Produktstufe würde ein kleines Backend, authentifizierte
 Arbeitsbereiche, persistierte Importe, geplante Berichte und Adapter für echte

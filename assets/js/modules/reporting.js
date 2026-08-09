@@ -17,7 +17,7 @@ function getActiveFilters() {
 
 function createSnapshot(dashboardData, datasetLabel) {
   return {
-    report: "Northline Logistics Operations Snapshot",
+    report: "Northline Logistik-Betriebsbericht",
     generatedAt: new Date().toISOString(),
     dataset: datasetLabel,
     activeFilters: getActiveFilters(),
@@ -55,13 +55,13 @@ export function updateReportMeta(dashboardData, datasetLabel) {
   const dataset = document.querySelector("[data-report-dataset]");
   const loadCount = document.querySelector("[data-report-load-count]");
   if (timestamp) {
-    timestamp.textContent = new Intl.DateTimeFormat("en-GB", {
+    timestamp.textContent = new Intl.DateTimeFormat("de-DE", {
       dateStyle: "medium",
       timeStyle: "short",
     }).format(new Date());
   }
   if (dataset) dataset.textContent = datasetLabel;
-  if (loadCount) loadCount.textContent = `${dashboardData.loads.length} visible loads`;
+  if (loadCount) loadCount.textContent = dashboardData.loads.length + " sichtbare Transporte";
 }
 
 function showActionFeedback(button, message, fallback) {
@@ -80,11 +80,11 @@ export function bindReporting(getState) {
 
   exportButton?.addEventListener("click", () => {
     downloadSnapshot(getState);
-    showActionFeedback(exportButton, "Snapshot downloaded ✓", "Export snapshot JSON");
+    showActionFeedback(exportButton, "Snapshot gespeichert ✓", "JSON-Snapshot exportieren");
   });
 
   printButton?.addEventListener("click", () => {
-    showActionFeedback(printButton, "Opening print dialog…", "Print / Save PDF");
+    showActionFeedback(printButton, "Druckdialog wird geöffnet…", "Drucken / als PDF speichern");
     window.print();
   });
 }

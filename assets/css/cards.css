@@ -38,7 +38,7 @@
 
 .risk-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 16px;
   margin-top: 16px;
 }
@@ -93,15 +93,12 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
 }
 
-.drawer-empty p,
-.drawer-grid span,
 .drawer-eyebrow {
   color: var(--muted);
 }
 
-.drawer-empty h3,
 .drawer-head h3,
-.drawer-costs h4 {
+.load-detail-columns h4 {
   margin: 0 0 8px;
 }
 
@@ -110,7 +107,14 @@
   justify-content: space-between;
   gap: 16px;
   align-items: start;
-  margin-bottom: 18px;
+  margin-bottom: 11px;
+}
+
+.drawer-head-badges {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  flex-wrap: wrap;
 }
 
 .drawer-eyebrow {
@@ -120,33 +124,140 @@
   font-size: 11px;
 }
 
-.drawer-grid {
+.load-detail-columns {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+  gap: 12px;
 }
 
-.drawer-grid div {
-  padding: 12px;
-  border-radius: 14px;
+.load-detail-columns > section {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.04);
 }
 
-.drawer-grid span {
-  display: block;
+.load-detail-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.load-detail-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.load-detail-list > div:last-child {
+  border-bottom: 0;
+}
+
+.load-detail-list dt,
+.load-detail-list dd {
+  margin: 0;
   font-size: 12px;
-  letter-spacing: 0.04em;
+  line-height: 1.4;
 }
 
-.drawer-grid strong {
-  display: block;
-  margin-top: 6px;
+.load-detail-list dt {
+  color: var(--muted);
 }
 
-.drawer-costs {
+.load-detail-list dd {
+  max-width: 70%;
+  text-align: right;
+}
+
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.hero-actions .report-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.workflow-panel {
+  margin-bottom: 20px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 20px;
+  background: rgba(13, 26, 40, 0.95);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.workflow-head {
+  max-width: 850px;
+}
+
+.workflow-head .eyebrow {
+  margin-bottom: 8px;
+}
+
+.workflow-head h2 {
+  font-size: clamp(22px, 3vw, 30px);
+}
+
+.workflow-head > p:last-child,
+.workflow-grid p,
+.workflow-note {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.workflow-head > p:last-child {
+  margin: 10px 0 0;
+}
+
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
   margin-top: 18px;
 }
 
-.drawer-grid-tight {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.workflow-grid article {
+  padding: 17px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.workflow-grid article > span {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.workflow-grid h3 {
+  margin: 9px 0 7px;
+  font-size: 17px;
+}
+
+.workflow-grid p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.workflow-note {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--cyan);
+  border-radius: 0 12px 12px 0;
+  background: rgba(75, 214, 255, 0.05);
+  font-size: 13px;
+}
+
+.workflow-note strong {
+  color: var(--text);
 }

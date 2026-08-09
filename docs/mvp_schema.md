@@ -1,91 +1,43 @@
-# MVP Schema
+# MVP-Schema und CSV-Importvertrag
 
-სტატუსი: `აქტიური სამუშაო დოკი`
-განახლდა: `2026-04-03`
+**Version:** 1.0
+**Aktualisiert:** 2026-08-09
 
-პირველ ვერსიაში არ გვჭირდება ყველა family. MVP უნდა დაეყრდნოს იმ მინიმალურ ცხრილებს, რომლებიც უკვე საკმარისია კარგ dashboard-ს ასაწყობად.
+## Pflichtspalten
 
-## MVP Families
+Eine importierte CSV benötigt mindestens:
 
-### 1. vehicles
+```text
+load_id,client_name,pickup_city,delivery_city,driver_name,
+vehicle_id,contract_price,status,fuel_cost,driver_cost
+```
 
-აუცილებელი ველები:
-- vehicle_id
-- plate_number
-- type
-- status
-- capacity_tons
-- assigned_driver_id
+Fehlende Pflichtspalten werden vor der Berechnung gemeldet. Weitere unterstützte
+Spalten stehen in `data/sample_import.csv`.
 
-### 2. drivers
+## Unterstützte Zusatzspalten
 
-აუცილებელი ველები:
-- driver_id
-- full_name
-- assigned_vehicle_id
-- active_status
-- incident_count
+- `trip_id`, `plate_number`, `vehicle_status`, `route_name`
+- `distance_km`, `departure_at`, `arrival_at`, `delay_minutes`
+- `scheduled_delivery_at`, `actual_delivery_at`
+- `toll_cost`, `maintenance_cost`, `penalty_cost`
+- `liters`, `total_fuel_cost`, `fuel_date`
+- `incident_count`, `capacity_tons`, `vehicle_type`
 
-### 3. loads
+## Importverhalten
 
-აუცილებელი ველები:
-- load_id
-- client_name
-- pickup_city
-- delivery_city
-- contract_price
-- status
-- scheduled_delivery_at
-- actual_delivery_at
+- CSV-Werte werden im Browser gelesen und nicht an einen Server gesendet
+- Statuswerte werden intern in Großbuchstaben normalisiert
+- fehlende optionale Werte bleiben `null` und erscheinen als `Keine Daten`
+- die importierten Daten bilden einen isolierten Analyseumfang im Arbeitsspeicher
+- Fahrzeuge und Fahrer werden ausschließlich aus der aktuellen Importdatei aufgebaut
+- alte Demo-Fahrzeuge und -Fahrer werden nicht mit Importdaten vermischt
+- mit Demodaten wiederherstellen wird der Ausgangszustand erneut geladen
 
-### 4. trips
+## Nicht Bestandteil des MVP
 
-აუცილებელი ველები:
-- trip_id
-- load_id
-- driver_id
-- vehicle_id
-- route_name
-- distance_km
-- departure_at
-- arrival_at
-- delay_minutes
-
-### 5. fuel_events
-
-აუცილებელი ველები:
-- fuel_event_id
-- trip_id
-- vehicle_id
-- date
-- liters
-- total_cost
-
-### 6. cost_summary
-
-აუცილებელი ველები:
-- trip_id
-- fuel_cost
-- toll_cost
-- driver_cost
-- maintenance_cost
-- penalty_cost
-
-## MVP Derived Outputs
-
-ამ data-დან უნდა ავაწყოთ:
-- active vs idle fleet
-- loads in progress
-- delayed loads
-- route profitability
-- fuel cost trend
-- driver performance table
-- risk cards
-
-## ჯერ არ გვჭირდება
-
-- full billing layer
-- contract management
-- permissions/auth
-- invoice workflow
-- warehouse module
+- persistente Uploads
+- Benutzerrechte
+- serverseitige Validierung
+- TMS- oder ERP-Synchronisation
+- automatische Berichtsverteilung

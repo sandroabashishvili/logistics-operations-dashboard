@@ -1,4 +1,17 @@
-function parseCsv(text) {
+const REQUIRED_COLUMNS = [
+  "load_id",
+  "client_name",
+  "pickup_city",
+  "delivery_city",
+  "driver_name",
+  "vehicle_id",
+  "contract_price",
+  "status",
+  "fuel_cost",
+  "driver_cost",
+];
+
+export function parseCsv(text) {
   const rows = [];
   let current = "";
   let row = [];
@@ -48,18 +61,38 @@ function parseCsv(text) {
   }
 
   if (!rows.length) {
-    return [];
+    return { headers: [], rows: [] };
   }
 
   const headers = rows[0].map((header) => header.trim().toLowerCase());
-  return rows.slice(1).map((cells) =>
-    Object.fromEntries(headers.map((header, index) => [header, cells[index] ?? ""])),
-  );
+  return {
+    headers,
+    rows: rows.slice(1).map((cells) =>
+      Object.fromEntries(headers.map((header, index) => [header, cells[index] ?? ""])),
+    ),
+  };
 }
 
 function numberValue(value, fallback = 0) {
   const numeric = Number(value);
   return Number.isFinite(numeric) ? numeric : fallback;
+}
+
+function optionalNumberValue(value) {
+  if (value === null || value === undefined || String(value).trim() === "") {
+    return null;
+  }
+  const numeric = Number(value);
+  return Number.isFinite(numeric) ? numeric : null;
+}
+
+export function safeIdentifier(value, fallback) {
+  const normalized = String(value || "")
+    .trim()
+    .replace(/[^A-Za-z0-9_-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 64);
+  return normalized || fallback;
 }
 
 function csvDriverId(name, index) {
@@ -70,13 +103,11 @@ function normalizeStatus(status) {
   return String(status || "PLANNED").trim().toUpperCase() || "PLANNED";
 }
 
-function buildImportedDataset(baseData, rows) {
-  const drivers = [...(baseData.drivers || [])];
-  const vehicles = [...(baseData.vehicles || [])];
-  const driverIdByName = new Map(
-    drivers.map((driver) => [String(driver.full_name || "").trim().toLowerCase(), driver.driver_id]),
-  );
-  const vehicleById = new Map(vehicles.map((vehicle) => [vehicle.vehicle_id, vehicle]));
+export function buildImportedDataset(_baseData, rows) {
+  const drivers = [];
+  const vehicles = [];
+  const driverIdByName = new Map();
+  const vehicleById = new Map();
 
   const loads = [];
   const trips = [];
@@ -84,10 +115,10 @@ function buildImportedDataset(baseData, rows) {
   const costSummary = [];
 
   rows.forEach((row, index) => {
-    const driverName = row.driver_name || `Imported Driver ${index + 1}`;
+    const driverName = row.driver_name || `Importierter Fahrer ${index + 1}`;
     const driverKey = String(driverName).trim().toLowerCase();
     let driverId = driverIdByName.get(driverKey);
-    const vehicleId = row.vehicle_id || `CSV-V-${String(index + 1).padStart(3, "0")}`;
+    const vehicleId = safeIdentifier(row.vehicle_id, `CSV-V-${String(index + 1).padStart(3, "0")}`);
     const plateNumber = row.plate_number || vehicleId;
 
     if (!driverId) {
@@ -98,7 +129,7 @@ function buildImportedDataset(baseData, rows) {
         full_name: driverName,
         assigned_vehicle_id: vehicleId,
         active_status: true,
-        incident_count: numberValue(row.incident_count, 0),
+        incident_count: optionalNumberValue(row.incident_count),
       });
     }
 
@@ -106,18 +137,18 @@ function buildImportedDataset(baseData, rows) {
       vehicleById.set(vehicleId, {
         vehicle_id: vehicleId,
         plate_number: plateNumber,
-        type: row.vehicle_type || "Trailer",
-        status: row.vehicle_status || "ACTIVE",
-        capacity_tons: numberValue(row.capacity_tons, 24),
+        type: row.vehicle_type || "Sattelzug",
+        status: row.vehicle_status || "UNKNOWN",
+        capacity_tons: optionalNumberValue(row.capacity_tons),
         assigned_driver_id: driverId,
       });
       vehicles.push(vehicleById.get(vehicleId));
     }
 
-    const loadId = row.load_id || `CSV-L-${String(index + 1).padStart(4, "0")}`;
-    const tripId = row.trip_id || `CSV-T-${String(index + 1).padStart(3, "0")}`;
-    const pickupCity = row.pickup_city || "Unknown";
-    const deliveryCity = row.delivery_city || "Unknown";
+    const loadId = safeIdentifier(row.load_id, `CSV-L-${String(index + 1).padStart(4, "0")}`);
+    const tripId = safeIdentifier(row.trip_id, `CSV-T-${String(index + 1).padStart(3, "0")}`);
+    const pickupCity = row.pickup_city || "Unbekannt";
+    const deliveryCity = row.delivery_city || "Unbekannt";
     const departureAt = row.departure_at || "";
     const arrivalAt = row.arrival_at || "";
     const scheduledDeliveryAt = row.scheduled_delivery_at || arrivalAt || "";
@@ -127,7 +158,7 @@ function buildImportedDataset(baseData, rows) {
 
     loads.push({
       load_id: loadId,
-      client_name: row.client_name || `Imported Client ${index + 1}`,
+      client_name: row.client_name || `Importierter Kunde ${index + 1}`,
       pickup_city: pickupCity,
       delivery_city: deliveryCity,
       contract_price: numberValue(row.contract_price, 0),
@@ -142,10 +173,10 @@ function buildImportedDataset(baseData, rows) {
       driver_id: driverId,
       vehicle_id: vehicleId,
       route_name: routeName,
-      distance_km: numberValue(row.distance_km, 0),
+      distance_km: optionalNumberValue(row.distance_km),
       departure_at: departureAt,
       arrival_at: arrivalAt,
-      delay_minutes: numberValue(row.delay_minutes, 0),
+      delay_minutes: optionalNumberValue(row.delay_minutes),
     });
 
     fuelEvents.push({
@@ -153,17 +184,17 @@ function buildImportedDataset(baseData, rows) {
       trip_id: tripId,
       vehicle_id: vehicleId,
       date: fuelDate,
-      liters: numberValue(row.liters, 0),
+      liters: optionalNumberValue(row.liters),
       total_cost: numberValue(row.total_fuel_cost || row.fuel_cost, 0),
     });
 
     costSummary.push({
       trip_id: tripId,
       fuel_cost: numberValue(row.fuel_cost, 0),
-      toll_cost: numberValue(row.toll_cost, 0),
+      toll_cost: optionalNumberValue(row.toll_cost),
       driver_cost: numberValue(row.driver_cost, 0),
-      maintenance_cost: numberValue(row.maintenance_cost, 0),
-      penalty_cost: numberValue(row.penalty_cost, 0),
+      maintenance_cost: optionalNumberValue(row.maintenance_cost),
+      penalty_cost: optionalNumberValue(row.penalty_cost),
     });
   });
 
@@ -187,30 +218,30 @@ function renderImportPreview(rows) {
 
   const clientCount = new Set(rows.map((row) => row.client_name || "")).size;
   const laneCount = new Set(
-    rows.map((row) => row.route_name || `${row.pickup_city || "Unknown"} -> ${row.delivery_city || "Unknown"}`),
+    rows.map((row) => row.route_name || `${row.pickup_city || "Unbekannt"} -> ${row.delivery_city || "Unbekannt"}`),
   ).size;
   const driverCount = new Set(rows.map((row) => row.driver_name || "")).size;
   const revenue = rows.reduce((sum, row) => sum + numberValue(row.contract_price, 0), 0);
 
   previewNode.innerHTML = `
     <article class="import-preview-card">
-      <span>Imported Rows</span>
+      <span>Importierte Zeilen</span>
       <strong>${rows.length}</strong>
     </article>
     <article class="import-preview-card">
-      <span>Clients</span>
+      <span>Kunden</span>
       <strong>${clientCount}</strong>
     </article>
     <article class="import-preview-card">
-      <span>Lanes</span>
+      <span>Routen</span>
       <strong>${laneCount}</strong>
     </article>
     <article class="import-preview-card">
-      <span>Revenue</span>
+      <span>Umsatz</span>
       <strong>EUR ${Math.round(revenue).toLocaleString()}</strong>
     </article>
     <article class="import-preview-card">
-      <span>Drivers</span>
+      <span>Fahrer</span>
       <strong>${driverCount}</strong>
     </article>
   `;
@@ -237,9 +268,16 @@ export function bindCsvImport({ getBaseRawData, onImport, onRestore }) {
 
     try {
       const text = await file.text();
-      const rows = parseCsv(text);
+      const { headers, rows } = parseCsv(text);
       if (!rows.length) {
-        setImportStatus("The uploaded CSV is empty or could not be parsed.");
+        setImportStatus("Die hochgeladene CSV ist leer oder konnte nicht gelesen werden.");
+         renderImportPreview([]);
+        return;
+      }
+
+      const missingColumns = REQUIRED_COLUMNS.filter((column) => !headers.includes(column));
+      if (missingColumns.length) {
+        setImportStatus("Fehlende Pflichtspalten: " + missingColumns.join(", ") + ".");
         renderImportPreview([]);
         return;
       }
@@ -247,12 +285,12 @@ export function bindCsvImport({ getBaseRawData, onImport, onRestore }) {
       const importedData = buildImportedDataset(getBaseRawData(), rows);
       renderImportPreview(rows);
       setImportStatus(
-        `Imported ${rows.length} CSV rows. Dashboard now reflects uploaded loads, trips, fuel, and cost records.`,
+        rows.length + " CSV-Zeilen importiert. Das Dashboard zeigt jetzt die hochgeladenen Transport-, Touren-, Kraftstoff- und Kostendaten.",
       );
       onImport(importedData, file.name);
     } catch (error) {
-      console.error("Failed to import CSV", error);
-      setImportStatus("Import failed. Check CSV structure and try again.");
+      console.error("CSV-Import fehlgeschlagen", error);
+      setImportStatus("Import fehlgeschlagen. Prüfen Sie die CSV-Struktur und versuchen Sie es erneut.");
       renderImportPreview([]);
     }
   });
@@ -260,10 +298,10 @@ export function bindCsvImport({ getBaseRawData, onImport, onRestore }) {
   restoreButton.addEventListener("click", () => {
     fileInput.value = "";
     if (fileNameNode) {
-      fileNameNode.textContent = "No file selected";
+      fileNameNode.textContent = "Keine Datei ausgewählt";
     }
     renderImportPreview([]);
-    setImportStatus("Restored bundled mock operations data.");
+    setImportStatus("Mitgelieferte Demodaten wurden wiederhergestellt.");
     onRestore();
   });
 }
