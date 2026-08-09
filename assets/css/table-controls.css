@@ -1,0 +1,128 @@
+.table-tools {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(2, minmax(160px, 0.8fr));
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.table-tools label,
+.table-pagination label {
+  display: grid;
+  gap: 6px;
+}
+
+.table-tools span,
+.table-pagination span,
+.table-pagination label span {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.table-tools input,
+.table-tools select,
+.table-pagination select,
+.table-pagination button {
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+
+.table-tools input,
+.table-tools select,
+.table-pagination select {
+  padding: 0 11px;
+}
+
+.table-tools input::placeholder {
+  color: var(--muted);
+}
+
+.table-tools select,
+.table-pagination select {
+  color-scheme: dark;
+}
+
+.table-tools select option,
+.table-pagination select option {
+  background: var(--panel-strong);
+  color: var(--text);
+}
+
+.table-tools input:hover,
+.table-tools input:focus,
+.table-tools select:hover,
+.table-tools select:focus,
+.table-pagination select:hover,
+.table-pagination select:focus,
+.table-pagination button:hover:not(:disabled),
+.table-pagination button:focus-visible:not(:disabled) {
+  border-color: rgba(75, 214, 255, 0.48);
+  outline: none;
+  background: rgba(75, 214, 255, 0.07);
+}
+
+.table-pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: end;
+  margin-top: 12px;
+}
+
+.table-pagination > div {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+}
+
+.table-pagination button {
+  padding: 0 13px;
+  cursor: pointer;
+}
+
+.table-pagination button:disabled {
+  opacity: 0.42;
+}
+
+.table-pagination label {
+  grid-template-columns: auto 76px;
+  align-items: center;
+}
+
+.table-pagination-empty {
+  padding: 24px 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .table-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .table-pagination {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .table-pagination > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .table-pagination label {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+  }
+}

@@ -8,6 +8,10 @@ import {
 import { buildDashboardData } from "./modules/dashboard-data.js";
 import { bindCsvImport } from "./modules/import-flow.js";
 import { bindReporting, updateReportMeta } from "./modules/reporting.js";
+import { enhanceResponsiveTables } from "./modules/responsive-tables.js";
+import { bindChartTooltips } from "./modules/chart-tooltips.js";
+import { setupManagedTables } from "./modules/table-controls.js";
+import { bindMobileMenu } from "./modules/mobile-menu.js";
 import {
   renderHero,
   renderKpis,
@@ -16,7 +20,6 @@ import {
   renderFuelTrend,
   renderDrivers,
   renderLoads,
-  renderLoadDrawer,
   renderRisks,
 } from "./modules/renderers.js";
 
@@ -25,26 +28,35 @@ const appState = {
   baseRawData: null,
   currentRawData: null,
   currentDashboardData: null,
-  datasetLabel: "Bundled mock dataset",
+  datasetLabel: "Mitgelieferte Demodaten",
 };
 
 function syncSelectedLoadRow() {
   document.querySelectorAll("[data-load-row]").forEach((row) => {
     const isSelected = row.getAttribute("data-load-id") === selectedLoadId;
     row.classList.toggle("is-selected", isSelected);
-    row.setAttribute("aria-selected", String(isSelected));
+    row.setAttribute("aria-expanded", String(isSelected));
+    row.setAttribute(
+      "aria-label",
+      `Details für Transport ${row.getAttribute("data-load-id")} ${isSelected ? "schließen" : "öffnen"}`,
+    );
+  });
+  document.querySelectorAll("[data-load-detail]").forEach((row) => {
+    row.hidden = row.getAttribute("data-load-id") !== selectedLoadId;
   });
 }
 
 function selectLoad(loadId, dashboardData) {
-  selectedLoadId = loadId;
-  const selectedLoad =
-    dashboardData.loads.find((load) => load.loadId === selectedLoadId) || null;
-  renderLoadDrawer(selectedLoad);
+  const exists = dashboardData.loads.some((load) => load.loadId === loadId);
+  const row = Array.from(document.querySelectorAll("[data-load-row]")).find(
+    (item) => item.getAttribute("data-load-id") === loadId,
+  );
+  const isOpen = row?.getAttribute("aria-expanded") === "true";
+  selectedLoadId = exists && !isOpen ? loadId : null;
   syncSelectedLoadRow();
 }
 
-function bindLoadDrawer(dashboardData) {
+function bindLoadRegister(dashboardData) {
   document.querySelectorAll("[data-load-row]").forEach((row) => {
     const activate = () => selectLoad(row.getAttribute("data-load-id"), dashboardData);
     row.addEventListener("click", activate);
@@ -63,8 +75,8 @@ function updateScopeSummary(dashboardData) {
   const resetButton = document.querySelector("[data-reset-filters]");
   if (summary) {
     summary.textContent = activeCount
-      ? `${dashboardData.loads.length} loads match ${activeCount} active ${activeCount === 1 ? "filter" : "filters"}.`
-      : `${dashboardData.loads.length} loads in the current dataset.`;
+      ? dashboardData.loads.length + " Transporte entsprechen " + activeCount + (activeCount === 1 ? " aktivem Filter." : " aktiven Filtern.")
+      : dashboardData.loads.length + " Transporte im aktuellen Datensatz.";
   }
   if (resetButton) resetButton.disabled = activeCount === 0;
 }
@@ -77,7 +89,7 @@ function rerender(rawData) {
     (load) => load.loadId === selectedLoadId,
   );
   if (!selectedExists) {
-    selectedLoadId = dashboardData.loads[0]?.loadId || null;
+    selectedLoadId = null;
   }
 
   renderHero(dashboardData);
@@ -87,16 +99,17 @@ function rerender(rawData) {
   renderFuelTrend(dashboardData);
   renderDrivers(dashboardData);
   renderLoads(dashboardData, selectedLoadId);
-  renderLoadDrawer(
-    dashboardData.loads.find((load) => load.loadId === selectedLoadId) || null,
-  );
-  bindLoadDrawer(dashboardData);
+  bindLoadRegister(dashboardData);
   renderRisks(dashboardData);
+  enhanceResponsiveTables();
+  setupManagedTables();
+  bindChartTooltips();
   updateReportMeta(dashboardData, appState.datasetLabel);
   updateScopeSummary(dashboardData);
 }
 
 async function main() {
+  bindMobileMenu();
   const rawData = await loadRawData();
   appState.baseRawData = rawData;
   appState.currentRawData = rawData;
@@ -111,7 +124,7 @@ async function main() {
   }));
   bindCsvImport({
     getBaseRawData: () => appState.baseRawData,
-    onImport(nextData, fileName = "Imported CSV dataset") {
+    onImport(nextData, fileName = "Importierter CSV-Datensatz") {
       appState.currentRawData = nextData;
       appState.datasetLabel = fileName;
       selectedLoadId = null;
@@ -122,7 +135,7 @@ async function main() {
     },
     onRestore() {
       appState.currentRawData = appState.baseRawData;
-      appState.datasetLabel = "Bundled mock dataset";
+      appState.datasetLabel = "Mitgelieferte Demodaten";
       selectedLoadId = null;
       renderFilterOptions(appState.currentRawData);
       resetFilterState();
@@ -134,5 +147,5 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error("Failed to render logistics dashboard", error);
+  console.error("Logistik-Dashboard konnte nicht geladen werden", error);
 });

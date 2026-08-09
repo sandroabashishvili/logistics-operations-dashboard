@@ -1,5 +1,5 @@
 import { filterState } from "./constants.js";
-import { titleCase } from "./formatters.js";
+import { statusLabel } from "./formatters.js";
 
 export function resetFilterState() {
   filterState.status = "ALL";
@@ -59,6 +59,12 @@ export function buildFilterOptions(rawData) {
   };
 }
 
+function setSelectOptions(select, placeholder, values, labeler = (value) => value) {
+  select.replaceChildren();
+  select.add(new Option(placeholder, "ALL"));
+  values.forEach((value) => select.add(new Option(labeler(value), value)));
+}
+
 export function renderFilterOptions(rawData) {
   const options = buildFilterOptions(rawData);
   const statusSelect = document.querySelector("[data-filter-status]");
@@ -67,42 +73,14 @@ export function renderFilterOptions(rawData) {
   const clientSelect = document.querySelector("[data-filter-client]");
   const dateSelect = document.querySelector("[data-filter-date]");
   const regionSelect = document.querySelector("[data-filter-region]");
-  if (
-    !statusSelect ||
-    !laneSelect ||
-    !driverSelect ||
-    !clientSelect ||
-    !dateSelect ||
-    !regionSelect
-  ) {
-    return;
-  }
+  if (!statusSelect || !laneSelect || !driverSelect || !clientSelect || !dateSelect || !regionSelect) return;
 
-  statusSelect.innerHTML =
-    `<option value="ALL">All statuses</option>` +
-    options.statuses
-      .map((status) => `<option value="${status}">${titleCase(status)}</option>`)
-      .join("");
-
-  laneSelect.innerHTML =
-    `<option value="ALL">All lanes</option>` +
-    options.lanes.map((lane) => `<option value="${lane}">${lane}</option>`).join("");
-
-  driverSelect.innerHTML =
-    `<option value="ALL">All drivers</option>` +
-    options.drivers.map((driver) => `<option value="${driver}">${driver}</option>`).join("");
-
-  clientSelect.innerHTML =
-    `<option value="ALL">All clients</option>` +
-    options.clients.map((client) => `<option value="${client}">${client}</option>`).join("");
-
-  dateSelect.innerHTML =
-    `<option value="ALL">All dates</option>` +
-    options.dates.map((date) => `<option value="${date}">${date}</option>`).join("");
-
-  regionSelect.innerHTML =
-    `<option value="ALL">All regions</option>` +
-    options.regions.map((region) => `<option value="${region}">${region}</option>`).join("");
+  setSelectOptions(statusSelect, "Alle Status", options.statuses, statusLabel);
+  setSelectOptions(laneSelect, "Alle Routen", options.lanes);
+  setSelectOptions(driverSelect, "Alle Fahrer", options.drivers);
+  setSelectOptions(clientSelect, "Alle Kunden", options.clients);
+  setSelectOptions(dateSelect, "Alle Daten", options.dates);
+  setSelectOptions(regionSelect, "Alle Regionen", options.regions);
 }
 
 export function filterRawData(rawData) {

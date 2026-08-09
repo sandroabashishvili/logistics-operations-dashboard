@@ -3,6 +3,7 @@ export const UTILIZATION_COLORS = {
   IDLE: "#4bd6ff",
   MAINTENANCE: "#ffbf47",
   DELAYED: "#ff6c63",
+  UNKNOWN: "#8ea5b6",
 };
 
 export const filterState = {

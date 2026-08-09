@@ -17,7 +17,7 @@ export function renderRoutes(dashboardData) {
   const root = document.querySelector("[data-route-bars]");
   if (!root) return;
   if (!dashboardData.routes.length) {
-    root.innerHTML = `<div class="empty-state">No route data matches the current filters.</div>`;
+    root.innerHTML = `<div class="empty-state">Keine Routendaten entsprechen den aktuellen Filtern.</div>`;
     return;
   }
   root.innerHTML = dashboardData.routes
@@ -28,7 +28,10 @@ export function renderRoutes(dashboardData) {
           <div class="route-track">
             <div class="route-fill" style="width: ${Math.max(4, Math.min(route.margin, 30) / 30 * 100)}%"></div>
           </div>
-          <div class="route-margin">${route.margin.toFixed(1)}%</div>
+          <div
+            class="route-margin"
+            title="${route.costComplete ? "Vollständige Kostendaten" : "Vorläufig: optionale Kostendaten fehlen"}"
+          >${route.costComplete ? "" : "vorl. "}${route.margin.toFixed(1)}%</div>
         </div>
       `,
     )
@@ -41,18 +44,44 @@ export function renderUtilization(dashboardData) {
   if (!stack || !legend) return;
   const total = dashboardData.utilization.reduce((sum, item) => sum + item.count, 0);
   if (!total) {
-    stack.innerHTML = `<div class="empty-state compact">No fleet data available.</div>`;
+    stack.innerHTML = `<div class="empty-state compact">Keine Flottendaten verfügbar.</div>`;
     legend.innerHTML = "";
     return;
   }
 
-  stack.innerHTML = dashboardData.utilization
+  let start = 0;
+  const gradient = dashboardData.utilization
+    .map((item) => {
+      const end = start + (item.count / total) * 100;
+      const segment = `${item.color} ${start}% ${end}%`;
+      start = end;
+      return segment;
+    })
+    .join(", ");
+  const active = dashboardData.utilization.find((item) => item.key === "ACTIVE")?.count || 0;
+  const tooltipLines = dashboardData.utilization
     .map(
-      (item) => `
-        <div class="util-segment" style="width:${(item.count / total) * 100}%; background:${item.color}"></div>
-      `,
+      (item) =>
+        `${item.label}: ${item.count} Fahrzeuge (${((item.count / total) * 100).toFixed(0)}%) · ${item.vehicles.join(", ") || "Keine Kennung"}`,
     )
-    .join("");
+    .join("||");
+
+  stack.innerHTML = `
+    <div
+      class="utilization-donut"
+      style="background: conic-gradient(${gradient})"
+      tabindex="0"
+      role="img"
+      aria-label="Flottenstatus: ${active} von ${total} Fahrzeugen mit Status Aktiv"
+      data-chart-tooltip-title="Flottenstatus"
+      data-chart-tooltip-lines="${tooltipLines}"
+    >
+      <div>
+        <strong>${active} / ${total}</strong>
+        <span>Status Aktiv</span>
+      </div>
+    </div>
+  `;
 
   legend.innerHTML = dashboardData.utilization
     .map(
@@ -62,7 +91,7 @@ export function renderUtilization(dashboardData) {
             <span class="swatch" style="background:${item.color}"></span>
             <span>${item.label}</span>
           </div>
-          <strong>${item.count}</strong>
+          <strong>${item.count} <small>${((item.count / total) * 100).toFixed(0)}%</small></strong>
         </div>
       `,
     )
@@ -72,23 +101,50 @@ export function renderUtilization(dashboardData) {
 export function renderFuelTrend(dashboardData) {
   const spark = document.querySelector("[data-fuel-spark]");
   const notes = document.querySelector("[data-fuel-notes]");
+  const period = document.querySelector("[data-fuel-period]");
   if (!spark || !notes) return;
   if (!dashboardData.fuelTrend.length) {
-    spark.innerHTML = `<div class="empty-state">No fuel events match the current filters.</div>`;
+    spark.innerHTML = `<div class="empty-state">Keine Kraftstoffdaten entsprechen den aktuellen Filtern.</div>`;
     notes.innerHTML = "";
+    if (period) period.textContent = "Keine Daten";
     return;
   }
+  if (period) {
+    period.textContent =
+      dashboardData.fuelTrend.length +
+      (dashboardData.fuelTrend.length === 1 ? " Datentag" : " Datentage");
+  }
   const max = Math.max(...dashboardData.fuelTrend.map((item) => item.value), 1);
+  const average =
+    dashboardData.fuelTrend.reduce((sum, item) => sum + item.value, 0) /
+    dashboardData.fuelTrend.length;
 
   spark.innerHTML = dashboardData.fuelTrend
-    .map(
-      (item) => `
-        <div class="spark-col">
+    .map((item) => {
+      const date = new Intl.DateTimeFormat("de-DE", {
+        dateStyle: "medium",
+        timeZone: "UTC",
+      }).format(new Date(`${item.date}T00:00:00Z`));
+      const delta = average ? ((item.value - average) / average) * 100 : 0;
+      const deltaText = `${delta >= 0 ? "+" : ""}${delta.toFixed(1)}% zum Durchschnitt`;
+      const litersText =
+        item.liters === null
+          ? "Liter: Keine Daten"
+          : `Liter: ${Math.round(item.liters).toLocaleString("de-DE")} L`;
+      return `
+        <div
+          class="spark-col"
+          tabindex="0"
+          role="img"
+          aria-label="${date}: Kraftstoffkosten EUR ${Math.round(item.value)}"
+          data-chart-tooltip-title="${date}"
+          data-chart-tooltip-lines="Kosten: EUR ${Math.round(item.value).toLocaleString("de-DE")}||${litersText}||Touren: ${item.tripCount}||${deltaText}"
+        >
           <div class="spark-bar" style="height:${(item.value / max) * 170}px"></div>
           <div class="spark-label">${item.day}</div>
         </div>
-      `,
-    )
+      `;
+    })
     .join("");
 
   notes.innerHTML = dashboardData.fuelSummary
@@ -107,20 +163,35 @@ export function renderDrivers(dashboardData) {
   const root = document.querySelector("[data-driver-table]");
   if (!root) return;
   if (!dashboardData.drivers.length) {
-    root.innerHTML = `<tr><td colspan="7"><div class="empty-state">No driver records match the current filters.</div></td></tr>`;
+    root.innerHTML = `<tr data-render-empty><td colspan="9"><div class="empty-state">Keine Fahrerdaten entsprechen den aktuellen Filtern.</div></td></tr>`;
     return;
   }
   root.innerHTML = dashboardData.drivers
     .map((driver) => {
       const statusClass =
-        driver.status === "Strong" ? "ok" : driver.status === "Watch" ? "watch" : "risk";
+        driver.status === "Unauffällig"
+          ? "ok"
+          : driver.status === "Beobachten"
+            ? "watch"
+            : driver.status === "Prüfen"
+              ? "risk"
+              : "";
       return `
-        <tr>
+        <tr
+          data-managed-item
+          data-table-search="${driver.name} ${driver.truck}"
+          data-table-status="${driver.status}"
+          data-sort-name="${driver.name}"
+          data-sort-distance="${driver.distanceValue ?? -1}"
+          data-sort-delay="${driver.delayMinutes ?? -1}"
+        >
           <td>${driver.name}</td>
           <td>${driver.truck}</td>
           <td>${driver.loads}</td>
+          <td>${driver.distance}</td>
           <td>${driver.onTime}</td>
-          <td>${driver.fuel.toFixed(1)} L</td>
+          <td>${driver.delay}</td>
+          <td>${driver.fuel === null ? "Keine Daten" : driver.fuel.toFixed(1) + " L"}</td>
           <td>${driver.incidents}</td>
           <td><strong class="${statusClass}">${driver.status}</strong></td>
         </tr>
@@ -133,27 +204,44 @@ export function renderLoads(dashboardData, selectedLoadId = null) {
   const root = document.querySelector("[data-load-table]");
   if (!root) return;
   if (!dashboardData.loads.length) {
-    root.innerHTML = `<tr><td colspan="8"><div class="empty-state">No loads match the current filters.</div></td></tr>`;
+    root.innerHTML = `<tr data-render-empty><td colspan="8"><div class="empty-state">Keine Transporte entsprechen den aktuellen Filtern.</div></td></tr>`;
     return;
   }
   root.innerHTML = dashboardData.loads
     .map((load) => {
       const delayText =
-        load.delayMinutes > 0 ? `${Math.round(load.delayMinutes / 60)}h` : "On time";
+        load.delayMinutes === null
+          ? "Keine Daten"
+          : load.delayMinutes > 0
+            ? `${Math.round(load.delayMinutes / 60)}h`
+            : "Pünktlich";
       const delayClass =
-        load.delayMinutes >= 120 ? "risk" : load.delayMinutes > 0 ? "watch" : "ok";
+        load.delayMinutes === null
+          ? ""
+          : load.delayMinutes >= 120
+            ? "risk"
+            : load.delayMinutes > 0
+              ? "watch"
+              : "ok";
       const isSelected = load.loadId === selectedLoadId;
       return `
         <tr
           class="load-row${isSelected ? " is-selected" : ""}"
+          data-managed-item
           data-load-row
           data-load-id="${load.loadId}"
+          data-table-search="${load.loadId} ${load.client} ${load.lane} ${load.driver} ${load.truck}"
+          data-table-status="${load.statusLabel}"
+          data-sort-id="${load.loadId}"
+          data-sort-client="${load.client}"
+          data-sort-delay="${load.delayMinutes ?? -1}"
+          data-sort-revenue="${load.revenueValue}"
           role="button"
           tabindex="0"
-          aria-selected="${String(isSelected)}"
-          aria-label="Inspect load ${load.loadId}"
+          aria-expanded="${String(isSelected)}"
+          aria-label="Details für Transport ${load.loadId} ${isSelected ? "schließen" : "öffnen"}"
         >
-          <td>${load.loadId}</td>
+          <td><span class="load-id-cell"><strong>${load.loadId}</strong><span class="load-row-toggle" aria-hidden="true">⌄</span></span></td>
           <td>${load.client}</td>
           <td>${load.lane}</td>
           <td>${load.truck}</td>
@@ -162,125 +250,102 @@ export function renderLoads(dashboardData, selectedLoadId = null) {
           <td>${load.revenue}</td>
           <td><strong class="${delayClass}">${delayText}</strong></td>
         </tr>
+        <tr class="load-detail-row" data-load-detail data-load-id="${load.loadId}" ${isSelected ? "" : "hidden"}>
+          <td colspan="8">
+            <div class="drawer-shell load-inline-detail">
+              ${renderLoadDetailContent(load)}
+            </div>
+          </td>
+        </tr>
       `;
     })
     .join("");
-}
-
-function getActionRecommendation(load) {
-  if (load.delayMinutes >= 120) {
-    return {
-      tone: "risk",
-      title: "Dispatch follow-up required",
-      text: "Confirm the revised ETA with the driver and notify the client before penalty exposure grows.",
-    };
-  }
-  if (load.marginPct < 10) {
-    return {
-      tone: "watch",
-      title: "Margin review recommended",
-      text: "Check fuel, toll, and driver cost assumptions before pricing the next load on this lane.",
-    };
-  }
-  return {
-    tone: "ok",
-    title: "Trip is within operating range",
-    text: "No immediate intervention is required. Continue monitoring ETA and cost variance.",
-  };
 }
 
 function formatDateTime(value) {
   if (!value || value === "—") return "—";
   const parsed = new Date(value);
   if (Number.isNaN(parsed.getTime())) return value;
-  return new Intl.DateTimeFormat("en-GB", {
+  return new Intl.DateTimeFormat("de-DE", {
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: "UTC",
   }).format(parsed);
 }
 
-export function renderLoadDrawer(load) {
-  const root = document.querySelector("[data-load-drawer]");
-  if (!root) return;
-  if (!load) {
-    root.innerHTML = `
-      <div class="drawer-empty">
-        <h3>No load selected</h3>
-        <p>Select a load row to inspect route, driver, revenue, delay, and cost structure.</p>
-      </div>
-    `;
-    return;
-  }
+function formatOptionalEuro(value) {
+  return value === null || value === undefined
+    ? "Keine Daten"
+    : "EUR " + Math.round(value).toLocaleString("de-DE");
+}
 
+function renderLoadDetailContent(load) {
   const delayText =
-    load.delayMinutes > 0 ? `${Math.round(load.delayMinutes / 60)}h delayed` : "On time";
+    load.delayMinutes === null
+      ? "Keine Daten"
+      : load.delayMinutes > 0
+        ? `${Math.round(load.delayMinutes / 60)}h verspätet`
+        : "Pünktlich";
   const profitValue = load.revenueValue - load.totalCost;
-  const costShare = load.revenueValue
-    ? Math.min((load.totalCost / load.revenueValue) * 100, 100)
-    : 0;
-  const action = getActionRecommendation(load);
+  const costLabel = load.costComplete ? "Gesamtkosten" : "Bekannte Kosten";
+  const resultLabel = load.costComplete
+    ? "Geschätzter Gewinn"
+    : "Ergebnis aus bekannten Kosten";
+  const marginLabel = load.costComplete
+    ? "Gewinnanteil"
+    : "Anteil aus bekannten Kosten";
 
-  root.innerHTML = `
+  return `
     <div class="drawer-head">
       <div>
-        <p class="drawer-eyebrow">Selected Load</p>
-        <h3>${load.loadId}</h3>
+        <p class="drawer-eyebrow">Transportdetail & Kostenanalyse</p>
+        <h3>${load.loadId} · ${load.client}</h3>
       </div>
-      <span class="status-chip status-${load.status}">${load.statusLabel}</span>
+      <div class="drawer-head-badges">
+        ${load.costComplete ? "" : '<span class="status-chip">Teilweise Kostendaten</span>'}
+        <span class="status-chip status-${load.status}">${load.statusLabel}</span>
+      </div>
     </div>
 
-    <div class="drawer-summary">
+    <div class="drawer-summary load-detail-kpis">
       <div>
-        <span>Revenue</span>
-        <strong>EUR ${Math.round(load.revenueValue).toLocaleString("en-US")}</strong>
+        <span>Umsatz</span>
+        <strong>EUR ${Math.round(load.revenueValue).toLocaleString("de-DE")}</strong>
       </div>
       <div>
-        <span>Total cost</span>
-        <strong>EUR ${Math.round(load.totalCost).toLocaleString("en-US")}</strong>
+        <span>${costLabel}</span>
+        <strong>EUR ${Math.round(load.totalCost).toLocaleString("de-DE")}</strong>
       </div>
       <div>
-        <span>Estimated profit</span>
-        <strong class="${profitValue >= 0 ? "ok" : "risk"}">EUR ${Math.round(profitValue).toLocaleString("en-US")}</strong>
+        <span>${resultLabel}</span>
+        <strong class="${profitValue >= 0 ? "ok" : "risk"}">EUR ${Math.round(profitValue).toLocaleString("de-DE")}</strong>
       </div>
       <div>
-        <span>Margin</span>
+        <span>${marginLabel}</span>
         <strong class="${load.marginPct >= 12 ? "ok" : "watch"}">${load.marginPct.toFixed(1)}%</strong>
       </div>
     </div>
 
-    <div class="cost-share" aria-label="Cost share of revenue">
-      <div><span>Cost share of revenue</span><strong>${costShare.toFixed(1)}%</strong></div>
-      <div class="cost-share-track"><span style="width:${costShare}%"></span></div>
-    </div>
-
-    <div class="drawer-grid">
-      <div><span>Client</span><strong>${load.client}</strong></div>
-      <div><span>Lane</span><strong>${load.pickup} -> ${load.delivery}</strong></div>
-      <div><span>Truck</span><strong>${load.truck}</strong></div>
-      <div><span>Driver</span><strong>${load.driver}</strong></div>
-      <div><span>Trip ID</span><strong>${load.tripId}</strong></div>
-      <div><span>Distance</span><strong>${load.distanceKm} km</strong></div>
-      <div><span>Delay</span><strong>${delayText}</strong></div>
-      <div><span>Departure</span><strong>${formatDateTime(load.departureAt)}</strong></div>
-      <div><span>Arrival</span><strong>${formatDateTime(load.arrivalAt)}</strong></div>
-    </div>
-
-    <div class="drawer-costs">
-      <h4>Cost Breakdown</h4>
-      <div class="drawer-grid drawer-grid-tight">
-        <div><span>Fuel</span><strong>EUR ${Math.round(load.fuelCost)}</strong></div>
-        <div><span>Tolls</span><strong>EUR ${Math.round(load.tollCost)}</strong></div>
-        <div><span>Driver Cost</span><strong>EUR ${Math.round(load.driverCost)}</strong></div>
-        <div><span>Maintenance</span><strong>EUR ${Math.round(load.maintenanceCost)}</strong></div>
-        <div><span>Penalty</span><strong>EUR ${Math.round(load.penaltyCost)}</strong></div>
-      </div>
-    </div>
-
-    <div class="drawer-action drawer-action-${action.tone}">
-      <span>Recommended next step</span>
-      <strong>${action.title}</strong>
-      <p>${action.text}</p>
+    <div class="load-detail-columns">
+      <section>
+        <h4>Tour</h4>
+        <dl class="load-detail-list">
+          <div><dt>Route</dt><dd>${load.pickup} → ${load.delivery}</dd></div>
+          <div><dt>Einsatz</dt><dd>${load.driver} · ${load.truck}</dd></div>
+          <div><dt>Strecke / Status</dt><dd>${load.distanceKm === null ? "Keine Daten" : load.distanceKm + " km"} · ${delayText}</dd></div>
+          <div><dt>Zeitfenster</dt><dd>${formatDateTime(load.departureAt)} → ${formatDateTime(load.arrivalAt)}</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h4>Kosten</h4>
+        <dl class="load-detail-list">
+          <div><dt>Kraftstoff</dt><dd>${formatOptionalEuro(load.fuelCost)}</dd></div>
+          <div><dt>Maut</dt><dd>${formatOptionalEuro(load.tollCost)}</dd></div>
+          <div><dt>Fahrer / Personal</dt><dd>${formatOptionalEuro(load.driverCost)}</dd></div>
+          <div><dt>Wartung</dt><dd>${formatOptionalEuro(load.maintenanceCost)}</dd></div>
+          <div><dt>Vertragsstrafe</dt><dd>${formatOptionalEuro(load.penaltyCost)}</dd></div>
+        </dl>
+      </section>
     </div>
   `;
 }
@@ -289,7 +354,7 @@ export function renderRisks(dashboardData) {
   const root = document.querySelector("[data-risk-cards]");
   if (!root) return;
   if (!dashboardData.risks.length) {
-    root.innerHTML = `<div class="empty-state">No operational risks detected in the current scope.</div>`;
+    root.innerHTML = `<div class="empty-state">Im aktuellen Datenumfang wurden keine operativen Risiken erkannt.</div>`;
     return;
   }
   root.innerHTML = dashboardData.risks
@@ -308,15 +373,9 @@ export function renderRisks(dashboardData) {
 }
 
 export function renderHero(dashboardData) {
-  const active = dashboardData.utilization.find((item) => item.label === "Active")?.count ?? 0;
-  const total = dashboardData.utilization.reduce((sum, item) => sum + item.count, 0);
-  const avgMargin = dashboardData.routes.length
-    ? dashboardData.routes.reduce((sum, route) => sum + route.margin, 0) /
-      dashboardData.routes.length
-    : 0;
-  const openLoads = dashboardData.loads.filter((load) => load.status !== "delivered").length;
+  const { activeVehicles, totalVehicles, openLoads, overallMarginPct } = dashboardData.overview;
 
-  document.querySelector("[data-hero-active]").textContent = `${active} / ${total}`;
+  document.querySelector("[data-hero-active]").textContent = activeVehicles + " von " + totalVehicles;
   document.querySelector("[data-hero-loads]").textContent = String(openLoads);
-  document.querySelector("[data-hero-margin]").textContent = `${avgMargin.toFixed(1)}%`;
+  document.querySelector("[data-hero-margin]").textContent = overallMarginPct.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " %";
 }

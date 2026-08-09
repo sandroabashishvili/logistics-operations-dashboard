@@ -1,110 +1,68 @@
-# Dashboard Logic
+# Dashboard-Logik
 
-სტატუსი: `აქტიური სამუშაო დოკი`
-განახლდა: `2026-04-03`
+**Version:** 1.0
+**Aktualisiert:** 2026-08-09
 
-ეს დოკი აჯამებს როგორ უნდა გადაიქცეს raw logistics data dashboard blocks-ად.
+## Ziel
 
-## მთავარი KPI Cards
+Das Dashboard beantwortet fünf operative Fragen:
 
-### Monthly Revenue
+1. Welche Transporte benötigen Aufmerksamkeit?
+2. Welche Routen erwirtschaften eine gute oder schwache Marge?
+3. Wo sind Kraftstoff- oder Betriebskosten ungewöhnlich hoch?
+4. Wie ist der aktuelle Status der sichtbaren Fahrzeuge?
+5. Was sollte ein Operations Manager zuerst prüfen?
 
-წყარო:
-- `loads.contract_price`
+## Kennzahlen
 
-ლოგიკა:
-- მიმდინარე თვეში დასრულებული loads-ის ჯამი
+### Umsatz abgeschlossener Transporte
 
-### Fleet Utilization
+Summe von `loads.contract_price` für Transporte mit Status `DELIVERED` im
+aktuell gefilterten Datenumfang.
 
-წყარო:
-- `vehicles.status`
+### Fahrzeuge mit Status Aktiv
 
-ლოგიკა:
-- `active vehicles / total vehicles * 100`
+`Fahrzeuge mit Status ACTIVE / sichtbare Fahrzeuge * 100`.
 
-### Fuel Cost Per Load
+Diese Kennzahl beschreibt den **Flottenstatus**, nicht die tatsächliche
+Kapazitätsauslastung. Für eine echte Auslastungsquote wären beladene Tonnage,
+freie Kapazität oder produktive Einsatzzeit erforderlich.
 
-წყარო:
-- `fuel_events.total_cost`
-- `loads`
+### Kraftstoffkosten je Tour
 
-ლოგიკა:
-- პერიოდის fuel total / delivered loads count
+Summe von `fuel_events.total_cost` geteilt durch die Touren mit vorhandenem
+Kraftstoffdatensatz. Der Trend zeigt ausschließlich tatsächlich vorhandene
+Datentage und bezeichnet einen fehlenden Zeitraum nicht als Sieben-Tage-Trend.
 
-### Delayed Loads
+### Verspätete Transporte
 
-წყარო:
-- `loads.status`
-- `trips.delay_minutes`
+Anzahl sichtbarer Transporte mit Status `DELAYED`.
 
-ლოგიკა:
-- ის loads, სადაც delay აღემატება შეთანხმებულ ზღვარს
+## Routenprofitabilität
 
-## Route Profitability
+Für jede Route werden Umsatz und alle bekannten Kosten zusammengeführt:
 
-წყარო:
-- `loads.contract_price`
-- `cost_summary.*`
-- `trips.route_name`
+`Marge = (Umsatz - Gesamtkosten) / Umsatz * 100`.
 
-ლოგიკა:
-- route margin = `(revenue - total_cost) / revenue`
-- route-ების დაჯგუფება lane-ის მიხედვით
+Die Gesamtkosten umfassen Kraftstoff, Maut, Fahrer, Wartung und Vertragsstrafen.
 
-## Fleet Utilization Block
+## Fahrerübersicht
 
-წყარო:
-- `vehicles.status`
+Je Fahrer werden Tourenzahl, Pünktlichkeitsquote, Liter je 100 Kilometer und
+Vorfälle zusammengefasst. Die Zustände `Unauffällig`, `Beobachten`, `Prüfen`
+und `Keine Daten` sind operative Hinweise. Sie sind ausdrücklich keine
+Personalbewertung; bei nur wenigen Touren wäre eine belastbare Bewertung nicht
+möglich.
 
-სეგმენტები:
-- active
-- idle
-- maintenance
-- delayed / unavailable
+## Operative Risiken
 
-## Fuel Trend
+Die Risikoliste zeigt nur Fälle, die definierte Schwellen überschreiten:
 
-წყარო:
-- `fuel_events.total_cost`
+- Transporte mit mindestens 120 Minuten Verspätung
+- Touren mit Kraftstoffkosten von mehr als 125 % des Durchschnitts
+- Routen mit weniger als 10 % Marge, sofern alle Kostendaten vorliegen
 
-ლოგიკა:
-- ბოლო 7 დღის fuel total by day
-
-## Driver Performance
-
-წყარო:
-- `drivers`
-- `trips`
-- `loads`
-- `fuel_events`
-
-ლოგიკა:
-- completed loads per driver
-- on-time ratio
-- average fuel consumption proxy
-- incidents
-- health/status label
-
-## Risk Loads
-
-წყარო:
-- `loads`
-- `trips`
-- `vehicles`
-- `fuel_events`
-- `cost_summary`
-
-ლოგიკა:
-- delay risk
-- fuel anomaly
-- maintenance pressure
-- low margin lane
-
-## დიზაინის წესი
-
-dashboard უნდა პასუხობდეს კითხვას:
-- სად ვართ ახლა
-- სად იკარგება ფული
-- სად გვექმნება operational risk
-- ვინ ან რომელი მანქანა მუშაობს სუსტად
+Die Hinweise sind Entscheidungshilfen für die Demo und keine automatischen
+Dispositionsempfehlungen eines produktiven TMS. Fehlen optionale Kosten,
+erscheint die berechnete Marge als vorläufig und wird nicht als Risikofall
+gewertet.

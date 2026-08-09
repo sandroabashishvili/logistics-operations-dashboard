@@ -1,6 +1,30 @@
 import { UTILIZATION_COLORS } from "./constants.js";
-import { euro, percent, dayLabel, titleCase } from "./formatters.js";
+import { euro, percent, dayLabel, statusLabel, escapeHtml } from "./formatters.js";
 import { filterRawData } from "./filters.js";
+
+const COST_FIELDS = [
+  "fuel_cost",
+  "toll_cost",
+  "driver_cost",
+  "maintenance_cost",
+  "penalty_cost",
+];
+
+function summarizeCosts(costs = {}) {
+  const values = COST_FIELDS.map((field) => costs[field]);
+  return {
+    total: values.reduce(
+      (sum, value) =>
+        value === null || value === undefined || value === ""
+          ? sum
+          : sum + Number(value),
+      0,
+    ),
+    complete: values.every(
+      (value) => value !== null && value !== undefined && value !== "",
+    ),
+  };
+}
 
 export function buildDashboardData(rawData) {
   const filteredRawData = filterRawData(rawData);
@@ -20,7 +44,10 @@ export function buildDashboardData(rawData) {
     return acc;
   }, {});
   const litersByTripId = fuelEvents.reduce((acc, item) => {
-    acc[item.trip_id] = (acc[item.trip_id] || 0) + Number(item.liters || 0);
+    if (item.liters === null || item.liters === undefined || item.liters === "") {
+      return acc;
+    }
+    acc[item.trip_id] = (acc[item.trip_id] || 0) + Number(item.liters);
     return acc;
   }, {});
 
@@ -31,6 +58,9 @@ export function buildDashboardData(rawData) {
     0,
   );
   const fuelTotal = fuelEvents.reduce((sum, item) => sum + Number(item.total_cost || 0), 0);
+  const fueledTripCount = new Set(
+    fuelEvents.filter((item) => Number.isFinite(Number(item.total_cost))).map((item) => item.trip_id),
+  ).size;
   const utilizationPct = vehicles.length
     ? (vehicles.filter((vehicle) => vehicle.status === "ACTIVE").length / vehicles.length) * 100
     : 0;
@@ -42,22 +72,35 @@ export function buildDashboardData(rawData) {
     if (!load) return;
     const key = trip.route_name;
     const revenue = Number(load.contract_price || 0);
-    const totalCost =
-      Number(costs.fuel_cost || 0) +
-      Number(costs.toll_cost || 0) +
-      Number(costs.driver_cost || 0) +
-      Number(costs.maintenance_cost || 0) +
-      Number(costs.penalty_cost || 0);
-    const current = routeMap.get(key) || { lane: key, revenue: 0, cost: 0 };
+    const costState = summarizeCosts(costs);
+    const current = routeMap.get(key) || {
+      lane: key,
+      revenue: 0,
+      cost: 0,
+      costComplete: true,
+    };
     current.revenue += revenue;
-    current.cost += totalCost;
+    current.cost += costState.total;
+    current.costComplete = current.costComplete && costState.complete;
     routeMap.set(key, current);
   });
+
+  const routeTotals = Array.from(routeMap.values()).reduce(
+    (totals, route) => ({
+      revenue: totals.revenue + route.revenue,
+      cost: totals.cost + route.cost,
+    }),
+    { revenue: 0, cost: 0 },
+  );
+  const overallMarginPct = routeTotals.revenue
+    ? ((routeTotals.revenue - routeTotals.cost) / routeTotals.revenue) * 100
+    : 0;
 
   const routes = Array.from(routeMap.values())
     .map((route) => ({
       lane: route.lane,
       margin: route.revenue > 0 ? ((route.revenue - route.cost) / route.revenue) * 100 : 0,
+      costComplete: route.costComplete,
     }))
     .sort((a, b) => b.margin - a.margin)
     .slice(0, 6);
@@ -67,18 +110,36 @@ export function buildDashboardData(rawData) {
     return acc;
   }, {});
   const utilization = Object.entries(utilizationCounts).map(([label, count]) => ({
-    label: titleCase(label),
+    label: statusLabel(label),
+    key: label,
     count,
     color: UTILIZATION_COLORS[label] || "#8ea5b6",
+    vehicles: vehicles
+      .filter((vehicle) => vehicle.status === label)
+      .map((vehicle) => escapeHtml(vehicle.plate_number || vehicle.vehicle_id)),
   }));
 
   const fuelTrendMap = fuelEvents.reduce((acc, item) => {
-    acc[item.date] = (acc[item.date] || 0) + Number(item.total_cost || 0);
+    if (!item.date) return acc;
+    const current = acc[item.date] || { value: 0, liters: 0, hasLiters: false, trips: new Set() };
+    current.value += Number(item.total_cost || 0);
+    if (item.liters !== null && item.liters !== undefined && item.liters !== "") {
+      current.liters += Number(item.liters);
+      current.hasLiters = true;
+    }
+    current.trips.add(item.trip_id);
+    acc[item.date] = current;
     return acc;
   }, {});
   const fuelTrend = Object.entries(fuelTrendMap)
     .sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([date, value]) => ({ day: dayLabel(date), value }));
+    .map(([date, item]) => ({
+      day: dayLabel(date),
+      date,
+      value: item.value,
+      liters: item.hasLiters ? item.liters : null,
+      tripCount: item.trips.size,
+    }));
   const avgFuel = fuelTrend.length
     ? fuelTrend.reduce((sum, item) => sum + item.value, 0) / fuelTrend.length
     : 0;
@@ -96,31 +157,77 @@ export function buildDashboardData(rawData) {
       const driverTrips = trips.filter((trip) => trip.driver_id === driver.driver_id);
       const loadsCompleted = driverTrips.length;
       const onTimeTrips = driverTrips.filter(
-        (trip) => Number(trip.delay_minutes || 0) <= 15,
+        (trip) =>
+          trip.delay_minutes !== null &&
+          trip.delay_minutes !== undefined &&
+          Number(trip.delay_minutes) <= 15,
       ).length;
-      const onTimeRatio = loadsCompleted ? (onTimeTrips / loadsCompleted) * 100 : 0;
+      const tripsWithDelay = driverTrips.filter(
+        (trip) => trip.delay_minutes !== null && trip.delay_minutes !== undefined,
+      );
+      const onTimeRatio = tripsWithDelay.length
+        ? (onTimeTrips / tripsWithDelay.length) * 100
+        : null;
+      const tripsWithDistance = driverTrips.filter(
+        (trip) => trip.distance_km !== null && trip.distance_km !== undefined,
+      );
       const totalDistance = driverTrips.reduce(
-        (sum, trip) => sum + Number(trip.distance_km || 0),
+        (sum, trip) => sum + Number(trip.distance_km ?? 0),
         0,
       );
-      const totalFuelLiters = driverTrips.reduce(
-        (sum, trip) => sum + Number(litersByTripId[trip.trip_id] || 0),
+      const totalDelayMinutes = tripsWithDelay.reduce(
+        (sum, trip) => sum + Number(trip.delay_minutes),
         0,
       );
-      const fuelPer100Km = totalDistance ? (totalFuelLiters / totalDistance) * 100 : 0;
-      let status = "Strong";
-      if (driver.incident_count >= 2 || onTimeRatio < 90) {
-        status = "Risk";
-      } else if (driver.incident_count === 1 || onTimeRatio < 95) {
-        status = "Watch";
+      const tripsWithFuel = driverTrips.filter(
+        (trip) => litersByTripId[trip.trip_id] !== undefined,
+      );
+      const totalFuelLiters = tripsWithFuel.reduce(
+        (sum, trip) => sum + Number(litersByTripId[trip.trip_id]),
+        0,
+      );
+      const fuelPer100Km =
+        tripsWithDistance.length && tripsWithFuel.length && totalDistance
+          ? (totalFuelLiters / totalDistance) * 100
+          : null;
+      const incidentCount =
+        driver.incident_count === null || driver.incident_count === undefined
+          ? null
+          : Number(driver.incident_count);
+      let status = "Unauffällig";
+      if (!tripsWithDelay.length && incidentCount === null) {
+        status = "Keine Daten";
+      } else if (
+        (incidentCount !== null && incidentCount >= 2) ||
+        tripsWithDelay.some((trip) => Number(trip.delay_minutes) >= 120)
+      ) {
+        status = "Prüfen";
+      } else if (
+        incidentCount === 1 ||
+        tripsWithDelay.some((trip) => Number(trip.delay_minutes) > 15)
+      ) {
+        status = "Beobachten";
       }
       return {
-        name: driver.full_name,
-        truck: vehicleById[driver.assigned_vehicle_id]?.plate_number || "—",
+        name: escapeHtml(driver.full_name),
+        truck: escapeHtml(vehicleById[driver.assigned_vehicle_id]?.plate_number || "—"),
         loads: loadsCompleted,
-        onTime: percent(onTimeRatio),
+        distance: tripsWithDistance.length
+          ? Math.round(totalDistance).toLocaleString("de-DE") + " km"
+          : "Keine Daten",
+        distanceValue: tripsWithDistance.length ? totalDistance : null,
+        onTime: onTimeRatio === null ? "Keine Daten" : percent(onTimeRatio),
+        delay:
+          !tripsWithDelay.length
+            ? "Keine Daten"
+            : totalDelayMinutes >= 60
+            ? Math.floor(totalDelayMinutes / 60) + " h " + (totalDelayMinutes % 60 ? totalDelayMinutes % 60 + " min" : "")
+            : totalDelayMinutes
+              ? totalDelayMinutes + " min"
+              : "—",
+        delayMinutes: tripsWithDelay.length ? totalDelayMinutes : null,
         fuel: fuelPer100Km,
-        incidents: driver.incident_count,
+        incidents: incidentCount === null ? "Keine Daten" : incidentCount,
         status,
       };
     })
@@ -129,35 +236,37 @@ export function buildDashboardData(rawData) {
   const risks = [];
   delayedLoads.forEach((load) => {
     const trip = trips.find((item) => item.load_id === load.load_id);
-    if (!trip) return;
+    if (!trip || trip.delay_minutes === null || trip.delay_minutes === undefined || Number(trip.delay_minutes) < 120) return;
     const driver = driverById[trip.driver_id];
     risks.push({
-      title: `Load #${load.load_id}`,
-      text: `ETA slipped by ${Math.round(
-        Number(trip.delay_minutes || 0) / 60,
-      )} hours on ${trip.route_name}. Delivery margin is exposed if penalty pressure continues.`,
-      tags: [trip.route_name, "ETA Risk", `Driver: ${driver?.full_name || "Unknown"}`],
+      title: "Transport #" + load.load_id,
+      text: "Die ETA auf " + trip.route_name + " hat sich um " + Math.round(Number(trip.delay_minutes || 0) / 60) + " Stunden verschoben. Bei weiterer Verzögerung drohen Vertragsstrafen und Margenverlust.",
+      tags: [trip.route_name, "ETA-Risiko", "Fahrer: " + (driver?.full_name || "Unbekannt")],
     });
   });
 
   const highFuelTrip = trips
     .map((trip) => ({ trip, fuelCost: Number(fuelByTripId[trip.trip_id] || 0) }))
     .sort((a, b) => b.fuelCost - a.fuelCost)[0];
-  if (highFuelTrip) {
+  const avgFuelPerFueledTrip = fueledTripCount ? fuelTotal / fueledTripCount : 0;
+  if (highFuelTrip && highFuelTrip.fuelCost > avgFuelPerFueledTrip * 1.25) {
     const vehicle = vehicleById[highFuelTrip.trip.vehicle_id];
+    const deviationPct = avgFuelPerFueledTrip
+      ? ((highFuelTrip.fuelCost - avgFuelPerFueledTrip) / avgFuelPerFueledTrip) * 100
+      : 0;
     risks.push({
-      title: `Trailer ${vehicle?.plate_number || highFuelTrip.trip.vehicle_id}`,
-      text: `Highest fuel spend is currently on ${highFuelTrip.trip.route_name}. Review route conditions and maintenance before the next dispatch.`,
-      tags: ["Fuel Drift", "Maintenance", highFuelTrip.trip.route_name],
+      title: "Fahrzeug " + (vehicle?.plate_number || highFuelTrip.trip.vehicle_id),
+      text: "Die Kraftstoffkosten dieser Tour liegen " + deviationPct.toFixed(0) + "% über dem Durchschnitt je betankter Tour. Route, Verbrauch und Wartungszustand prüfen.",
+      tags: ["Kraftstoffabweichung", highFuelTrip.trip.route_name, euro(highFuelTrip.fuelCost)],
     });
   }
 
-  const weakRoute = routes[routes.length - 1];
+  const weakRoute = routes.filter((route) => route.costComplete && route.margin < 10).at(-1);
   if (weakRoute) {
     risks.push({
-      title: `${weakRoute.lane} Lane`,
-      text: `This route is the weakest margin lane in the current mock set. Price, tolls, and delay exposure should be reviewed.`,
-      tags: ["Low Margin", weakRoute.lane, "Pricing Review"],
+      title: "Route " + weakRoute.lane,
+      text: "Diese Route hat im aktuellen Datenumfang die schwächste Marge. Preis, Maut und Verzögerungsrisiko sollten geprüft werden.",
+      tags: ["Niedrige Marge", weakRoute.lane, "Preisprüfung"],
     });
   }
 
@@ -167,75 +276,103 @@ export function buildDashboardData(rawData) {
       const driver = driverById[trip.driver_id];
       const vehicle = vehicleById[trip.vehicle_id];
       const costs = costByTripId[trip.trip_id] || {};
-      const totalCost =
-        Number(costs.fuel_cost || 0) +
-        Number(costs.toll_cost || 0) +
-        Number(costs.driver_cost || 0) +
-        Number(costs.maintenance_cost || 0) +
-        Number(costs.penalty_cost || 0);
+      const costState = summarizeCosts(costs);
       if (!load) return null;
       return {
-        loadId: load.load_id,
-        tripId: trip.trip_id,
-        client: load.client_name,
-        lane: trip.route_name,
-        truck: vehicle?.plate_number || "—",
-        driver: driver?.full_name || "Unknown",
+        loadId: escapeHtml(load.load_id),
+        tripId: escapeHtml(trip.trip_id),
+        client: escapeHtml(load.client_name),
+        lane: escapeHtml(trip.route_name),
+        truck: escapeHtml(vehicle?.plate_number || "—"),
+        driver: escapeHtml(driver?.full_name || "Unbekannt"),
         status: String(load.status || "").toLowerCase(),
-        statusLabel: titleCase(load.status || "unknown"),
+        statusLabel: escapeHtml(statusLabel(load.status || "UNBEKANNT")),
         revenue: euro(Number(load.contract_price || 0)),
         revenueValue: Number(load.contract_price || 0),
-        delayMinutes: Number(trip.delay_minutes || 0),
-        pickup: load.pickup_city,
-        delivery: load.delivery_city,
-        distanceKm: Number(trip.distance_km || 0),
-        departureAt: trip.departure_at || "—",
-        arrivalAt: trip.arrival_at || "—",
-        fuelCost: Number(costs.fuel_cost || 0),
-        tollCost: Number(costs.toll_cost || 0),
-        driverCost: Number(costs.driver_cost || 0),
-        maintenanceCost: Number(costs.maintenance_cost || 0),
-        penaltyCost: Number(costs.penalty_cost || 0),
-        totalCost,
+        delayMinutes:
+          trip.delay_minutes === null || trip.delay_minutes === undefined
+            ? null
+            : Number(trip.delay_minutes),
+        pickup: escapeHtml(load.pickup_city),
+        delivery: escapeHtml(load.delivery_city),
+        distanceKm:
+          trip.distance_km === null || trip.distance_km === undefined
+            ? null
+            : Number(trip.distance_km),
+        departureAt: escapeHtml(trip.departure_at || "—"),
+        arrivalAt: escapeHtml(trip.arrival_at || "—"),
+        fuelCost:
+          costs.fuel_cost === null || costs.fuel_cost === undefined
+            ? null
+            : Number(costs.fuel_cost),
+        tollCost:
+          costs.toll_cost === null || costs.toll_cost === undefined
+            ? null
+            : Number(costs.toll_cost),
+        driverCost:
+          costs.driver_cost === null || costs.driver_cost === undefined
+            ? null
+            : Number(costs.driver_cost),
+        maintenanceCost:
+          costs.maintenance_cost === null || costs.maintenance_cost === undefined
+            ? null
+            : Number(costs.maintenance_cost),
+        penaltyCost:
+          costs.penalty_cost === null || costs.penalty_cost === undefined
+            ? null
+            : Number(costs.penalty_cost),
+        totalCost: costState.total,
+        costComplete: costState.complete,
         marginPct:
           Number(load.contract_price || 0) > 0
-            ? ((Number(load.contract_price || 0) - totalCost) / Number(load.contract_price || 0)) *
+            ? ((Number(load.contract_price || 0) - costState.total) / Number(load.contract_price || 0)) *
               100
             : 0,
       };
     })
     .filter(Boolean)
-    .sort((a, b) => b.delayMinutes - a.delayMinutes);
+    .sort((a, b) => (b.delayMinutes ?? -1) - (a.delayMinutes ?? -1));
 
   return {
+    overview: {
+      activeVehicles: vehicles.filter((vehicle) => vehicle.status === "ACTIVE").length,
+      totalVehicles: vehicles.length,
+      openLoads: loads.filter((load) => load.status !== "DELIVERED").length,
+      overallMarginPct,
+    },
     kpis: [
-      { label: "Monthly Revenue", value: euro(monthlyRevenue), tone: "good" },
+      { label: "Umsatz abgeschlossener Transporte", value: euro(monthlyRevenue), tone: "good" },
       {
-        label: "Fleet Utilization",
+        label: "Fahrzeuge mit Status Aktiv",
         value: percent(utilizationPct),
         tone: utilizationPct >= 75 ? "good" : "warn",
       },
       {
-        label: "Fuel Cost / Load",
-        value: euro(trips.length ? fuelTotal / trips.length : 0),
-        tone: trips.length && fuelTotal / trips.length > 380 ? "warn" : "good",
+        label: "Kraftstoffkosten je Tour",
+        value: euro(fueledTripCount ? fuelTotal / fueledTripCount : 0),
+        tone: fueledTripCount && fuelTotal / fueledTripCount > 380 ? "warn" : "good",
       },
       {
-        label: "Delayed Loads",
+        label: "Verspätete Transporte",
         value: String(delayedLoads.length),
         tone: delayedLoads.length ? "bad" : "good",
       },
     ],
-    routes,
+    routes: routes.map((route) => ({ ...route, lane: escapeHtml(route.lane) })),
     utilization,
     fuelTrend,
     fuelSummary: [
-      { label: "7-Day Average", value: euro(avgFuel) },
-      { label: "Best Day", value: bestFuelDay.day },
-      { label: "Worst Day", value: worstFuelDay.day },
+      { label: "Ø pro Datentag", value: euro(avgFuel) },
+      { label: "Günstigster Tag", value: bestFuelDay.day },
+      { label: "Teuerster Tag", value: worstFuelDay.day },
     ],
     drivers: driverRows,
     loads: loadRows,
-    risks: risks.slice(0, 3),
+    risks: risks.slice(0, 3).map((risk) => ({
+      ...risk,
+      title: escapeHtml(risk.title),
+      text: escapeHtml(risk.text),
+      tags: risk.tags.map(escapeHtml),
+    })),
   };
 }

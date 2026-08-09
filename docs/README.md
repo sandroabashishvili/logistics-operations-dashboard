@@ -1,25 +1,20 @@
-# Logistics Dashboard Docs
+# Dokumentation des Logistics Operations Dashboard
 
-სტატუსი: `აქტიური ცნობარი`
-განახლდა: `2026-04-04`
+**Status:** aktive v1.0-Dokumentation
+**Aktualisiert:** 2026-08-09
 
-ეს ფოლდერი აერთიანებს `Logistics Operations Dashboard` პროექტის data truth-ს, MVP schema-ს და dashboard logic-ს.
+Diese Dokumentation beschreibt den tatsächlich implementierten Stand des
+Logistics Operations Dashboard. Die Anwendung nutzt realistisch
+strukturierte Demodaten und verarbeitet optionale CSV-Importe vollständig im
+Browser.
 
-## მთავარი ფაილები
+## Dokumente
 
-- [current_status.md](/home/sandro/SmartSignalHub/portfolio_projects/logistics_ops_dashboard/docs/current_status.md)
-- [data_map.md](/home/sandro/SmartSignalHub/portfolio_projects/logistics_ops_dashboard/docs/data_map.md)
-- [mvp_schema.md](/home/sandro/SmartSignalHub/portfolio_projects/logistics_ops_dashboard/docs/mvp_schema.md)
-- [dashboard_logic.md](/home/sandro/SmartSignalHub/portfolio_projects/logistics_ops_dashboard/docs/dashboard_logic.md)
+- [Aktueller Stand](current_status.md)
+- [Datenmodell](data_map.md)
+- [MVP-Schema und Importvertrag](mvp_schema.md)
+- [Kennzahlen und Dashboard-Logik](dashboard_logic.md)
 
-## წესი
-
-- `current_status.md` = რა გაკეთდა უკვე, რა დარჩა და საით მიდის პროექტი
-- `data_map.md` = რეალურ ლოგისტიკურ კომპანიებში რომელი data families არსებობს
-- `mvp_schema.md` = პირველ ვერსიაში რომელი ცხრილები და ველები გვჭირდება
-- `dashboard_logic.md` = raw data-დან რომელი KPI, alerts და visual blocks უნდა გამოვთვალოთ
-
-## საზღვარი
-
-- ჯერ ეს დოკები დაფუძნებულია mock/business reality-ზე
-- შემდეგ ეტაპზე აქვე დაფიქსირდება JSON/CSV import contract-იც
+Die Anwendung bleibt bewusst ein fokussierter Portfolio-Prototyp eines
+Operations- und BI-Dashboards.
+Sie ist kein vollständiges TMS oder ERP und behauptet keine Live-Anbindung.

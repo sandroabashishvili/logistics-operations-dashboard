@@ -1,73 +1,48 @@
-# Current Status
+# Aktueller Stand
 
-Status: `Portfolio MVP complete`<br>
-Updated: `2026-07-28`
+**Status:** Portfolio MVP v1.0 candidate - final UX review
+**Aktualisiert:** 2026-08-09
 
-## Product direction
+## Implementiert
 
-The dashboard is designed for a small or medium transport company that has operational records in spreadsheets or an ERP/TMS but lacks a clear analytics and reporting layer.
+- klar erklärte Arbeitsweise von Datenübernahme bis Entscheidung
+- vollständig deutschsprachige Benutzeroberfläche
+- KPI-Berechnung aus Fahrzeug-, Fahrer-, Transport-, Touren-, Kraftstoff- und Kostendaten
+- Flottenstatus, Routenprofitabilität und Kraftstoffkostentrend
+- Fahrerübersicht mit Transporten, Strecke, Pünktlichkeit, Verspätung, Verbrauch und Vorfällen
+- filterbares, per Tastatur bedienbares Transport- und Tourenregister
+- direkt in der gewählten Tabellenzeile aufklappbare, kompakte Detailansicht mit Tour, Umsatz, Kosten und Marge
+- schwellenwertbasierte Risikoliste für Verspätung, Kraftstoffkosten und schwache Routen
+- kombinierbare Filter nach Status, Route, Fahrer, Kunde, Datum und Region
+- validierter CSV-Import mit Beispiel-Datei und Wiederherstellung der Demodaten
+- isolierter CSV-Analyseumfang ohne Beimischung alter Demo-Fahrzeuge oder -Fahrer
+- fehlende optionale Werte als `Keine Daten` statt irreführender Nullwerte
+- eigene Suche, Filterung, Sortierung und Paginierung in beiden operativen Tabellen
+- zugängliche Tooltips für Flottenstatus und Kraftstoffkosten
+- JSON-Snapshot sowie druckoptimierter PDF-Bericht
+- responsive Desktop- und Mobile-Darstellung mit einklappbarer Navigation,
+  kompakten Zwei-Spalten-Karten und drei Tabellenzeilen je mobiler Seite
+- SEO-, Open-Graph-, robots- und Sitemap-Konfiguration für GitHub Pages
 
-The goal is not to imitate a complete TMS. The project demonstrates how raw operational data can become a focused decision console for dispatchers and managers.
+## Technische Grenze
 
-## Completed
+Die Anwendung ist eine statische, clientseitige Portfolio-Demo. Importierte
+Daten bleiben nur im aktuellen Browser-Arbeitsspeicher. Es gibt keine Anmeldung,
+keine persistente Datenbank und keine Live-Verbindung zu einem TMS, ERP oder
+Telematiksystem.
 
-### Operations and analytics
+## Verifikation
 
-- overview KPIs calculated from source records
-- fleet utilization
-- route profitability
-- fuel-cost trend
-- driver performance with fuel efficiency calculated from liters rather than fuel cost
-- active load and trip table
-- delayed and at-risk load detection
-- filters for status, lane, driver, client, date, and region
+Vor der Veröffentlichung werden JavaScript-Syntax, JSON-Struktur,
+Datenbeziehungen, interne Dateipfade, SEO-Metadaten und die öffentliche
+GitHub-Pages-Version geprüft.
 
-### Interaction
+## Mögliche Produktstufe nach v1.0
 
-- selected-row state with mouse and keyboard support
-- detailed load drawer with revenue, total cost, estimated profit, and margin
-- cost-share visualization and cost breakdown
-- contextual next-step recommendation
-- responsive desktop and mobile layouts
+- authentifizierter Unternehmensbereich
+- persistente Imports und Berichtshistorie
+- konfigurierbare KPI-Grenzwerte
+- TMS-, ERP- und Telematikadapter
+- geplante PDF- und E-Mail-Berichte
 
-### Data and handoff
-
-- modular mock operations dataset
-- CSV import and bundled sample CSV
-- in-memory transformation of imported load, trip, fuel, and cost families
-- restore action for the bundled dataset
-
-### Reporting
-
-- report metadata for dataset, timestamp, and current scope
-- realistic route revenue and operating-margin model
-- active-filter scope summary and polished empty states
-- visible action feedback for export and print
-- filtered JSON snapshot export
-- A4 landscape print and Save-to-PDF layout
-
-### Verification
-
-- JavaScript syntax checks passed
-- desktop QA at 1440 × 1000
-- mobile QA at 390 × 844
-- row selection, keyboard interaction, filters, import, restore, JSON export, and print styles verified
-- no horizontal overflow or browser-console errors in the final QA run
-
-## Honest scope
-
-This is a portfolio MVP built with realistic mock data. It does not include:
-
-- authentication or multi-user permissions
-- a persistent backend or database
-- a live TMS/ERP connection
-- scheduled background imports
-- automatic email delivery of reports
-
-## Possible next product phase
-
-1. authenticated company workspace
-2. persisted uploads and report history
-3. configurable KPI definitions
-4. TMS/ERP and telematics adapters
-5. scheduled PDF and email reporting
+Diese Punkte sind bewusst nicht Bestandteil des Portfolio-MVP v1.0.

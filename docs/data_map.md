@@ -1,126 +1,55 @@
-# Data Map
+# Datenmodell
 
-სტატუსი: `აქტიური სამუშაო დოკი`
-განახლდა: `2026-04-03`
+**Version:** 1.0
+**Aktualisiert:** 2026-08-09
 
-ეს დოკი აჯამებს რა ტიპის operational data ინახება ჩვეულებრივ მცირე ან საშუალო ლოგისტიკურ კომპანიებში.
+Die kanonische Beispieldatei ist `data/mock_operations.json`.
 
-## 1. Fleet / Vehicles
+## vehicles
 
-- vehicle_id
-- trailer_id
-- plate_number
-- vehicle_type
-- capacity
-- current_status
-- assigned_driver_id
-- service_due_date
-- lease_or_owned
+`vehicle_id`, `plate_number`, `type`, `status`, `capacity_tons`,
+`assigned_driver_id`
 
-## 2. Drivers
+## drivers
 
-- driver_id
-- full_name
-- phone
-- license_status
-- assigned_vehicle_id
-- active_status
-- total_completed_trips
-- incident_count
+`driver_id`, `full_name`, `assigned_vehicle_id`, `active_status`,
+`incident_count`
 
-## 3. Loads / Orders
+## loads
 
-- load_id
-- client_id
-- pickup_location
-- delivery_location
-- cargo_type
-- weight
-- scheduled_pickup_at
-- scheduled_delivery_at
-- contract_price
-- load_status
+`load_id`, `client_name`, `pickup_city`, `delivery_city`, `contract_price`,
+`status`, `scheduled_delivery_at`, `actual_delivery_at`
 
-## 4. Trips / Dispatch
+## trips
 
-- trip_id
-- load_id
-- vehicle_id
-- driver_id
-- route_name
-- departure_at
-- eta_at
-- actual_arrival_at
-- distance_km
-- trip_status
-- delay_minutes
+`trip_id`, `load_id`, `driver_id`, `vehicle_id`, `route_name`, `distance_km`,
+`departure_at`, `arrival_at`, `delay_minutes`
 
-## 5. Fuel Events
+## fuel_events
 
-- fuel_event_id
-- trip_id
-- vehicle_id
-- driver_id
-- date
-- liters
-- total_cost
-- price_per_liter
-- station_name
+`fuel_event_id`, `trip_id`, `vehicle_id`, `date`, `liters`, `total_cost`
 
-## 6. Maintenance
+## cost_summary
 
-- maintenance_id
-- vehicle_id
-- issue_type
-- service_date
-- downtime_hours
-- repair_cost
-- next_service_due
+`trip_id`, `fuel_cost`, `toll_cost`, `driver_cost`, `maintenance_cost`,
+`penalty_cost`
 
-## 7. Billing / Revenue
+## Fehlende Werte
 
-- invoice_id
-- client_id
-- trip_id
-- billed_amount
-- paid_amount
-- payment_status
-- payment_date
+Pflichtwerte des Importvertrags müssen vorhanden sein. Optionale Werte wie
+Distanz, Verspätung, Liter, Kapazität oder einzelne Kostenarten bleiben bei
+fehlender Quelle `null`. Die Oberfläche zeigt dafür `Keine Daten`; sie leitet
+daraus weder Pünktlichkeit noch eine Null-Kosten-Aussage ab. Ein fehlender
+Fahrzeugstatus wird intern als `UNKNOWN` geführt.
 
-## 8. Operational Costs
+## Beziehungen
 
-- fuel_cost
-- toll_cost
-- driver_cost
-- maintenance_cost
-- insurance_cost
-- leasing_cost
-- fine_cost
-- delay_penalty_cost
+- jede Tour verweist auf einen Transport, einen Fahrer und ein Fahrzeug
+- jeder Kraftstoffeintrag verweist auf eine Tour und ein Fahrzeug
+- jeder Kostensatz verweist auf eine Tour
+- Dashboard-Werte werden aus diesen Beziehungen abgeleitet und nicht im HTML fest berechnet
 
-## 9. Customers / Contracts
+## Mögliche spätere Erweiterungen
 
-- client_id
-- company_name
-- lane_rate
-- payment_terms
-- active_contract
-- contact_name
-
-## 10. Alerts / Exceptions
-
-- delayed_load
-- vehicle_maintenance_overdue
-- fuel_anomaly
-- driver_document_issue
-- low_utilization
-- low_margin_route
-
-## დასკვნა
-
-dashboard-ის ამოცანაა არა ამ raw data-ს პირდაპირ ჩვენება, არამედ:
-- KPI summary
-- profitability view
-- utilization view
-- risk visibility
-- operator decision support
+Wartungsaufträge, Rechnungen, Kundenverträge, Telematikdaten und Benutzerkonten
+gehören nicht zum v1.0-Datensatz.
