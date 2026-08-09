@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-**Status:** Portfolio MVP v1.0 candidate - final UX review
+**Status:** Portfolio-MVP v1.0 abgeschlossen
 **Aktualisiert:** 2026-08-09
 
 ## Implementiert
