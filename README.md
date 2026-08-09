@@ -107,7 +107,7 @@ Seite wiederhergestellt werden.
 
 ## Status und Grenzen
 
-Der aktuelle Stand ist ein Portfolio-MVP v1.0 in der finalen UX-Prüfung mit
+Der aktuelle Stand ist ein abgeschlossenes Portfolio-MVP v1.0 mit
 realistischen Mock-Daten und clientseitigen Berechnungen. Das Projekt behauptet keine
 Live-Anbindung und ersetzt kein TMS- oder ERP-System. Sein Zweck ist die
 Demonstration einer fokussierten, unternehmensspezifischen Analyse- und
