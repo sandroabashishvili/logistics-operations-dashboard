@@ -6,6 +6,9 @@ Ein interaktives Operations-Dashboard für ein kleines Transportunternehmen. Es
 verwandelt Lade-, Touren-, Kraftstoff-, Fahrer- und Kostendaten in eine
 übersichtliche Grundlage für operative Entscheidungen.
 
+Das Dashboard beantwortet drei zentrale Fragen: Welche Transporte sind
+gefährdet, welche Routen sind profitabel und wo steigen die Betriebskosten?
+
 **Live-Demo:** [Dashboard öffnen](https://sandroabashishvili.github.io/logistics-operations-dashboard/)
 
 ## Was das Projekt demonstriert
