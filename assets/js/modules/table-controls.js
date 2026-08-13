@@ -33,9 +33,13 @@ function rowPairs(tableId) {
 }
 
 function closePair(pair) {
-  pair.row.setAttribute("aria-expanded", "false");
   pair.row.classList.remove("is-selected");
-  if (pair.detail) pair.detail.hidden = true;
+  if (pair.detail) {
+    pair.row.setAttribute("aria-expanded", "false");
+    pair.detail.hidden = true;
+  } else {
+    pair.row.removeAttribute("aria-expanded");
+  }
 }
 
 function numberFor(row, field) {

@@ -267,3 +267,41 @@
     width: 100%;
   }
 }
+
+@media (max-width: 720px) {
+  .filter-field,
+  .filter-field span,
+  .filter-field select,
+  .table-tools label,
+  .table-tools input,
+  .table-tools select,
+  .table-pagination,
+  .table-pagination label,
+  .table-pagination select {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .filter-field select,
+  .table-tools input,
+  .table-tools select,
+  .table-pagination select {
+    width: 100%;
+  }
+
+  .panel-head {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .panel-head > * {
+    min-width: 0;
+  }
+
+  .badge,
+  .status-chip {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
