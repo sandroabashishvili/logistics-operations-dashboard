@@ -14,6 +14,8 @@ prüfen?
 
 **Live-Demo:** [Dashboard öffnen](https://sandroabashishvili.github.io/logistics-operations-dashboard/)
 
+- automatische Hell-/Dunkeldarstellung nach Systemeinstellung und bündige mobile Navigation
+
 ## Nutzen im Arbeitsalltag
 
 Die CSV ist nur eine mögliche Datenquelle, zum Beispiel ein Export aus Excel,
