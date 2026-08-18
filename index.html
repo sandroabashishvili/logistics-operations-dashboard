@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="canonical" href="https://sandroabashishvili.github.io/logistics-operations-dashboard/" />
+    <link rel="canonical" href="https://sandro-abashishvili.de/logistics-operations-dashboard/" />
     <title>Northline Ops | Logistik-Dashboard</title>
     <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/apple-touch-icon.png" />
@@ -16,19 +16,19 @@
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_DE" />
-    <meta property="og:url" content="https://sandroabashishvili.github.io/logistics-operations-dashboard/" />
+    <meta property="og:url" content="https://sandro-abashishvili.de/logistics-operations-dashboard/" />
     <meta property="og:title" content="Northline Ops | Logistik-Dashboard" />
     <meta property="og:description" content="Interaktives Logistik-Dashboard für Flottenstatus, Routenprofitabilität, Fahrerübersicht und operative Risiken." />
-    <meta property="og:image" content="https://sandroabashishvili.github.io/logistics-operations-dashboard/assets/images/dashboard-preview.jpg" />
+    <meta property="og:image" content="https://sandro-abashishvili.de/logistics-operations-dashboard/assets/images/dashboard-preview.jpg" />
     <meta property="og:image:width" content="1440" />
     <meta property="og:image:height" content="1000" />
     <meta property="og:image:alt" content="Northline Logistics Operations Dashboard" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Northline Ops | Logistik-Dashboard" />
     <meta name="twitter:description" content="Flottenstatus, Routenprofitabilität, Fahrerübersicht und operative Risiken auf einen Blick." />
-    <meta name="twitter:image" content="https://sandroabashishvili.github.io/logistics-operations-dashboard/assets/images/dashboard-preview.jpg" />
+    <meta name="twitter:image" content="https://sandro-abashishvili.de/logistics-operations-dashboard/assets/images/dashboard-preview.jpg" />
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Logistics Operations Dashboard","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://sandroabashishvili.github.io/logistics-operations-dashboard/","description":"Portfolio-Demo eines Operations- und BI-Dashboards für Transportdaten."}
+      {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Logistics Operations Dashboard","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://sandro-abashishvili.de/logistics-operations-dashboard/","description":"Portfolio-Demo eines Operations- und BI-Dashboards für Transportdaten."}
     </script>
     <link rel="stylesheet" href="./assets/css/base.css" />
     <link rel="stylesheet" href="./assets/css/layout.css" />
@@ -155,281 +155,58 @@
           <button class="reset-button" type="button" data-reset-filters disabled>Filter zurücksetzen</button>
         </div>
         <div class="filters-grid">
-          <label class="filter-field">
-            <span>Transportstatus</span>
-            <select data-filter-status>
-              <option value="ALL">Alle Status</option>
-            </select>
-          </label>
-          <label class="filter-field">
-            <span>Route</span>
-            <select data-filter-lane>
-              <option value="ALL">Alle Routen</option>
-            </select>
-          </label>
-          <label class="filter-field">
-            <span>Fahrer</span>
-            <select data-filter-driver>
-              <option value="ALL">Alle Fahrer</option>
-            </select>
-          </label>
-          <label class="filter-field">
-            <span>Kunde</span>
-            <select data-filter-client>
-              <option value="ALL">Alle Kunden</option>
-            </select>
-          </label>
-          <label class="filter-field">
-            <span>Datum</span>
-            <select data-filter-date>
-              <option value="ALL">Alle Daten</option>
-            </select>
-          </label>
-          <label class="filter-field">
-            <span>Region</span>
-            <select data-filter-region>
-              <option value="ALL">Alle Regionen</option>
-            </select>
-          </label>
+          <label class="filter-field"><span>Transportstatus</span><select data-filter-status><option value="ALL">Alle Status</option></select></label>
+          <label class="filter-field"><span>Route</span><select data-filter-lane><option value="ALL">Alle Routen</option></select></label>
+          <label class="filter-field"><span>Fahrer</span><select data-filter-driver><option value="ALL">Alle Fahrer</option></select></label>
+          <label class="filter-field"><span>Kunde</span><select data-filter-client><option value="ALL">Alle Kunden</option></select></label>
+          <label class="filter-field"><span>Datum</span><select data-filter-date><option value="ALL">Alle Daten</option></select></label>
+          <label class="filter-field"><span>Region</span><select data-filter-region><option value="ALL">Alle Regionen</option></select></label>
         </div>
       </section>
 
       <section class="grid grid-main section-anchor" id="analytics">
-        <article class="panel panel-wide">
-          <div class="panel-head">
-            <h2>Routenprofitabilität</h2>
-            <span class="badge">Top-6-Routen</span>
-          </div>
-          <p class="panel-intro">
-            Umsatz, Kosten und Marge je Route machen profitable und schwache Verbindungen sichtbar.
-          </p>
-          <div class="route-bars" data-route-bars></div>
-        </article>
-
-        <article class="panel panel-visual-equal">
-          <div class="panel-head">
-            <h2>Flottenstatus</h2>
-            <span class="badge badge-muted">Aktueller Status</span>
-          </div>
-          <p class="panel-intro">
-            Verteilung der erfassten Fahrzeuge nach Einsatz-, Frei-, Wartungs- und Verzögerungsstatus.
-          </p>
-          <div class="utilization-visual">
-            <div class="utilization-stack" data-utilization></div>
-            <div class="legend" data-utilization-legend></div>
-          </div>
-        </article>
-
-        <article class="panel panel-visual-equal">
-          <div class="panel-head">
-            <h2>Kraftstoffkostentrend</h2>
-            <span class="badge badge-warn" data-fuel-period>Datentage</span>
-          </div>
-          <p class="panel-intro">
-            Tägliche Kraftstoffkosten und durchschnittlicher Kostendruck im aktuellen Datenumfang.
-          </p>
-          <div class="spark" data-fuel-spark></div>
-          <div class="fuel-notes" data-fuel-notes></div>
-        </article>
+        <article class="panel panel-wide"><div class="panel-head"><h2>Routenprofitabilität</h2><span class="badge">Top-6-Routen</span></div><p class="panel-intro">Umsatz, Kosten und Marge je Route machen profitable und schwache Verbindungen sichtbar.</p><div class="route-bars" data-route-bars></div></article>
+        <article class="panel panel-visual-equal"><div class="panel-head"><h2>Flottenstatus</h2><span class="badge badge-muted">Aktueller Status</span></div><p class="panel-intro">Verteilung der erfassten Fahrzeuge nach Einsatz-, Frei-, Wartungs- und Verzögerungsstatus.</p><div class="utilization-visual"><div class="utilization-stack" data-utilization></div><div class="legend" data-utilization-legend></div></div></article>
+        <article class="panel panel-visual-equal"><div class="panel-head"><h2>Kraftstoffkostentrend</h2><span class="badge badge-warn" data-fuel-period>Datentage</span></div><p class="panel-intro">Tägliche Kraftstoffkosten und durchschnittlicher Kostendruck im aktuellen Datenumfang.</p><div class="spark" data-fuel-spark></div><div class="fuel-notes" data-fuel-notes></div></article>
 
         <article class="panel panel-wide">
-          <div class="panel-head">
-            <h2>Fahrerübersicht</h2>
-            <span class="badge">Vergleich</span>
-          </div>
-          <p class="panel-intro">
-            Transporte, Strecke, Pünktlichkeit, Verzögerung, Kraftstoffverbrauch und Vorfälle je Fahrer vergleichen. Die Statuswerte sind operative Hinweise, keine Personalbewertung.
-          </p>
+          <div class="panel-head"><h2>Fahrerübersicht</h2><span class="badge">Vergleich</span></div>
+          <p class="panel-intro">Transporte, Strecke, Pünktlichkeit, Verzögerung, Kraftstoffverbrauch und Vorfälle je Fahrer vergleichen. Die Statuswerte sind operative Hinweise, keine Personalbewertung.</p>
           <div class="table-tools" data-table-controls="drivers">
-            <label>
-              <span>Fahrer suchen</span>
-              <input type="search" placeholder="Name oder Fahrzeug" data-table-search="drivers" />
-            </label>
-            <label>
-              <span>Status</span>
-              <select data-table-status="drivers">
-                <option value="ALL">Alle Status</option>
-              </select>
-            </label>
-            <label>
-              <span>Sortierung</span>
-              <select data-table-sort="drivers">
-                <option value="default">Standard</option>
-                <option value="name:asc">Name A–Z</option>
-                <option value="distance:desc">Strecke absteigend</option>
-                <option value="delay:desc">Verspätung absteigend</option>
-              </select>
-            </label>
+            <label><span>Fahrer suchen</span><input type="search" placeholder="Name oder Fahrzeug" data-table-search="drivers" /></label>
+            <label><span>Status</span><select data-table-status="drivers"><option value="ALL">Alle Status</option></select></label>
+            <label><span>Sortierung</span><select data-table-sort="drivers"><option value="default">Standard</option><option value="name:asc">Name A–Z</option><option value="distance:desc">Strecke absteigend</option><option value="delay:desc">Verspätung absteigend</option></select></label>
           </div>
-          <div class="table-shell" tabindex="0" aria-label="Fahrerübersicht horizontal durchsuchen">
-            <table>
-              <thead>
-                <tr>
-                  <th>Fahrer</th>
-                  <th>Fahrzeug</th>
-                  <th>Transporte</th>
-                  <th>Strecke</th>
-                  <th>Pünktlich</th>
-                  <th>Verspätung</th>
-                  <th>Kraftstoff / 100 km</th>
-                  <th>Vorfälle</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody data-driver-table></tbody>
-            </table>
-          </div>
-          <div class="table-pagination" data-table-pagination="drivers">
-            <span data-table-page-status="drivers">0 Einträge</span>
-            <div>
-              <button type="button" data-table-prev="drivers">Zurück</button>
-              <button type="button" data-table-next="drivers">Weiter</button>
-              <label>
-                <span>Zeilen</span>
-                <select data-table-size="drivers">
-                  <option value="3">3</option>
-                  <option value="5">5</option>
-                  <option value="10">10</option>
-                  <option value="ALL">Alle</option>
-                </select>
-              </label>
-            </div>
-          </div>
+          <div class="table-shell" tabindex="0" aria-label="Fahrerübersicht horizontal durchsuchen"><table><thead><tr><th>Fahrer</th><th>Fahrzeug</th><th>Transporte</th><th>Strecke</th><th>Pünktlich</th><th>Verspätung</th><th>Kraftstoff / 100 km</th><th>Vorfälle</th><th>Status</th></tr></thead><tbody data-driver-table></tbody></table></div>
+          <div class="table-pagination" data-table-pagination="drivers"><span data-table-page-status="drivers">0 Einträge</span><div><button type="button" data-table-prev="drivers">Zurück</button><button type="button" data-table-next="drivers">Weiter</button><label><span>Zeilen</span><select data-table-size="drivers"><option value="3">3</option><option value="5">5</option><option value="10">10</option><option value="ALL">Alle</option></select></label></div></div>
         </article>
 
         <article class="panel panel-wide section-anchor" id="loads">
-          <div class="panel-head">
-            <h2>Transport- und Tourenregister</h2>
-            <span class="badge">Disposition</span>
-          </div>
-          <p class="panel-intro">
-            Übersicht je Transport mit Kunde, Route, Fahrzeug, Fahrer, Umsatz und Verspätungsdruck. Eine Zeile öffnen, um Tour, Kosten und Ergebnis direkt im Register zu prüfen.
-          </p>
+          <div class="panel-head"><h2>Transport- und Tourenregister</h2><span class="badge">Disposition</span></div>
+          <p class="panel-intro">Übersicht je Transport mit Kunde, Route, Fahrzeug, Fahrer, Umsatz und Verspätungsdruck. Eine Zeile öffnen, um Tour, Kosten und Ergebnis direkt im Register zu prüfen.</p>
           <div class="table-tools" data-table-controls="loads">
-            <label>
-              <span>Transport suchen</span>
-              <input type="search" placeholder="ID, Kunde, Route oder Fahrer" data-table-search="loads" />
-            </label>
-            <label>
-              <span>Status</span>
-              <select data-table-status="loads">
-                <option value="ALL">Alle Status</option>
-              </select>
-            </label>
-            <label>
-              <span>Sortierung</span>
-              <select data-table-sort="loads">
-                <option value="default">Standard</option>
-                <option value="id:asc">Transport-ID</option>
-                <option value="client:asc">Kunde A–Z</option>
-                <option value="delay:desc">Verspätung absteigend</option>
-                <option value="revenue:desc">Umsatz absteigend</option>
-              </select>
-            </label>
+            <label><span>Transport suchen</span><input type="search" placeholder="ID, Kunde, Route oder Fahrer" data-table-search="loads" /></label>
+            <label><span>Status</span><select data-table-status="loads"><option value="ALL">Alle Status</option></select></label>
+            <label><span>Sortierung</span><select data-table-sort="loads"><option value="default">Standard</option><option value="id:asc">Transport-ID</option><option value="client:asc">Kunde A–Z</option><option value="delay:desc">Verspätung absteigend</option><option value="revenue:desc">Umsatz absteigend</option></select></label>
           </div>
-          <div class="table-shell" tabindex="0" aria-label="Transportregister horizontal durchsuchen">
-            <table>
-              <thead>
-                <tr>
-                  <th>Transport</th>
-                  <th>Kunde</th>
-                  <th>Route</th>
-                  <th>Fahrzeug</th>
-                  <th>Fahrer</th>
-                  <th>Status</th>
-                  <th>Umsatz</th>
-                  <th>Verspätung</th>
-                </tr>
-              </thead>
-              <tbody data-load-table></tbody>
-            </table>
-          </div>
-          <div class="table-pagination" data-table-pagination="loads">
-            <span data-table-page-status="loads">0 Einträge</span>
-            <div>
-              <button type="button" data-table-prev="loads">Zurück</button>
-              <button type="button" data-table-next="loads">Weiter</button>
-              <label>
-                <span>Zeilen</span>
-                <select data-table-size="loads">
-                  <option value="3">3</option>
-                  <option value="5">5</option>
-                  <option value="10">10</option>
-                  <option value="ALL">Alle</option>
-                </select>
-              </label>
-            </div>
-          </div>
+          <div class="table-shell" tabindex="0" aria-label="Transportregister horizontal durchsuchen"><table><thead><tr><th>Transport</th><th>Kunde</th><th>Route</th><th>Fahrzeug</th><th>Fahrer</th><th>Status</th><th>Umsatz</th><th>Verspätung</th></tr></thead><tbody data-load-table></tbody></table></div>
+          <div class="table-pagination" data-table-pagination="loads"><span data-table-page-status="loads">0 Einträge</span><div><button type="button" data-table-prev="loads">Zurück</button><button type="button" data-table-next="loads">Weiter</button><label><span>Zeilen</span><select data-table-size="loads"><option value="3">3</option><option value="5">5</option><option value="10">10</option><option value="ALL">Alle</option></select></label></div></div>
         </article>
 
-        <article class="panel panel-wide section-anchor" id="risks">
-          <div class="panel-head">
-            <h2>Operative Risikoliste</h2>
-            <span class="badge badge-danger">Handlungsbedarf</span>
-          </div>
-          <p class="panel-intro">
-            Gefährdete Transporte durch Verzögerungen, Wartung, Kraftstoffabweichung oder ETA-Verschiebung.
-          </p>
-          <div class="risk-cards" data-risk-cards></div>
-        </article>
+        <article class="panel panel-wide section-anchor" id="risks"><div class="panel-head"><h2>Operative Risikoliste</h2><span class="badge badge-danger">Handlungsbedarf</span></div><p class="panel-intro">Gefährdete Transporte durch Verzögerungen, Wartung, Kraftstoffabweichung oder ETA-Verschiebung.</p><div class="risk-cards" data-risk-cards></div></article>
       </section>
 
       <section class="filters-panel import-panel section-anchor" id="data-import">
-        <div class="filters-head">
-          <div>
-            <h2>Datenimport & Szenariotest</h2>
-            <p class="panel-intro">
-              Eine strukturierte Betriebs-CSV importieren und das gesamte Dashboard mit einem eigenen Transport-, Touren-, Kraftstoff- und Kostenszenario neu berechnen.
-            </p>
-          </div>
-          <div class="import-actions">
-            <a class="reset-button import-link" href="./data/sample_import.csv" download>
-              Beispiel-CSV herunterladen
-            </a>
-            <button class="reset-button" type="button" data-restore-mock>
-              Demodaten wiederherstellen
-            </button>
-          </div>
-        </div>
-        <div class="import-grid">
-          <label class="filter-field import-field">
-            <span>CSV hochladen</span>
-            <input class="import-file-input" type="file" accept=".csv,text/csv" data-import-file />
-            <span class="import-file-trigger">CSV-Datei auswählen</span>
-            <small class="import-file-name" data-import-file-name>Keine Datei ausgewählt</small>
-          </label>
-          <div class="import-expectations">
-            <span>Erwartete Spalten</span>
-            <div class="import-tags">
-              <span>load_id</span>
-              <span>client_name</span>
-              <span>pickup_city</span>
-              <span>delivery_city</span>
-              <span>driver_name</span>
-              <span>vehicle_id</span>
-              <span>contract_price</span>
-              <span>status</span>
-              <span>fuel_cost</span>
-              <span>driver_cost</span>
-            </div>
-          </div>
-        </div>
-        <div class="import-status-shell">
-          <p class="import-status" data-import-status>
-            Die mitgelieferten Betriebsdaten sind aktiv. Laden Sie eine CSV hoch, um ein eigenes Szenario zu analysieren.
-          </p>
-          <div class="import-preview" data-import-preview></div>
-        </div>
+        <div class="filters-head"><div><h2>Datenimport & Szenariotest</h2><p class="panel-intro">Eine strukturierte Betriebs-CSV importieren und das gesamte Dashboard mit einem eigenen Transport-, Touren-, Kraftstoff- und Kostenszenario neu berechnen.</p></div><div class="import-actions"><a class="reset-button import-link" href="./data/sample_import.csv" download>Beispiel-CSV herunterladen</a><button class="reset-button" type="button" data-restore-mock>Demodaten wiederherstellen</button></div></div>
+        <div class="import-grid"><label class="filter-field import-field"><span>CSV hochladen</span><input class="import-file-input" type="file" accept=".csv,text/csv" data-import-file /><span class="import-file-trigger">CSV-Datei auswählen</span><small class="import-file-name" data-import-file-name>Keine Datei ausgewählt</small></label><div class="import-expectations"><span>Erwartete Spalten</span><div class="import-tags"><span>load_id</span><span>client_name</span><span>pickup_city</span><span>delivery_city</span><span>driver_name</span><span>vehicle_id</span><span>contract_price</span><span>status</span><span>fuel_cost</span><span>driver_cost</span></div></div></div>
+        <div class="import-status-shell"><p class="import-status" data-import-status>Die mitgelieferten Betriebsdaten sind aktiv. Laden Sie eine CSV hoch, um ein eigenes Szenario zu analysieren.</p><div class="import-preview" data-import-preview></div></div>
       </section>
 
       <footer class="app-footer">
-        <div>
-          <strong>Northline Logistics Operations Dashboard</strong>
-          <span>Portfolio-MVP · realistische Demodaten · keine Live-TMS-Anbindung</span>
-        </div>
+        <div><strong>Northline Logistics Operations Dashboard</strong><span>Portfolio-MVP · realistische Demodaten · keine Live-TMS-Anbindung</span></div>
         <div class="footer-links">
           <a href="https://github.com/sandroabashishvili/logistics-operations-dashboard" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="https://sandroabashishvili.github.io/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+          <a href="https://sandro-abashishvili.de/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
           <a href="https://www.linkedin.com/in/aleksandre-abashishvili-03417617a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a href="https://github.com/sandroabashishvili" target="_blank" rel="noopener noreferrer">Weitere Projekte ↗</a>
         </div>
