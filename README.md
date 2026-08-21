@@ -12,7 +12,7 @@ Aufmerksamkeit? Welche Routen sind profitabel? Wo sind Kosten ungewöhnlich
 hoch? Wie ist der Flottenstatus? Was sollte ein Operations Manager zuerst
 prüfen?
 
-**Live-Demo:** [Dashboard öffnen](https://sandroabashishvili.github.io/logistics-operations-dashboard/)
+**Live-Demo:** [Dashboard öffnen](https://sandro-abashishvili.de/logistics-operations-dashboard/)
 
 - automatische Hell-/Dunkeldarstellung nach Systemeinstellung und bündige mobile Navigation
 
@@ -130,6 +130,6 @@ TMS-/ERP-Daten benötigen.
 
 Sandro Abashishvili
 
-[Portfolio](https://sandroabashishvili.github.io/) ·
+[Portfolio](https://sandro-abashishvili.de/) ·
 [GitHub](https://github.com/sandroabashishvili) ·
 [LinkedIn](https://www.linkedin.com/in/aleksandre-abashishvili-03417617a/)
