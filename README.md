@@ -100,7 +100,6 @@ Seite wiederhergestellt werden.
 ├── data/
 │   ├── mock_operations.json
 │   └── sample_import.csv
-├── docs/
 ├── tools/validate-project.mjs
 ├── robots.txt
 ├── sitemap.xml
@@ -118,13 +117,6 @@ Entscheidungssicht auf vorhandene operative Daten.
 Eine nächste Produktstufe würde ein kleines Backend, authentifizierte
 Arbeitsbereiche, persistierte Importe, geplante Berichte und Adapter für echte
 TMS-/ERP-Daten benötigen.
-
-## Dokumentation
-
-- [Aktueller Stand](docs/current_status.md)
-- [Datenübersicht](docs/data_map.md)
-- [MVP-Schema](docs/mvp_schema.md)
-- [Dashboard-Logik](docs/dashboard_logic.md)
 
 ## Autor
 
