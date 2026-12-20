@@ -163,310 +163,2720 @@
       "assigned_vehicle_id": "V-106",
       "active_status": true,
       "incident_count": 1
+    },
+    {
+      "driver_id": "D-07",
+      "full_name": "Tobias Richter",
+      "assigned_vehicle_id": "V-107",
+      "active_status": true,
+      "incident_count": 0
+    },
+    {
+      "driver_id": "D-08",
+      "full_name": "Lukas Brandt",
+      "assigned_vehicle_id": "V-108",
+      "active_status": true,
+      "incident_count": 0
+    },
+    {
+      "driver_id": "D-09",
+      "full_name": "Stefan Krüger",
+      "assigned_vehicle_id": "V-109",
+      "active_status": true,
+      "incident_count": 1
+    },
+    {
+      "driver_id": "D-10",
+      "full_name": "Martin Vogel",
+      "assigned_vehicle_id": "V-110",
+      "active_status": true,
+      "incident_count": 0
+    },
+    {
+      "driver_id": "D-11",
+      "full_name": "Fabian König",
+      "assigned_vehicle_id": "V-111",
+      "active_status": true,
+      "incident_count": 0
+    },
+    {
+      "driver_id": "D-12",
+      "full_name": "Patrick Sommer",
+      "assigned_vehicle_id": "V-112",
+      "active_status": true,
+      "incident_count": 1
     }
   ],
   "loads": [
     {
-      "load_id": "L-4902",
-      "client_name": "Baltic Retail GmbH",
+      "load_id": "L-5001",
+      "client_name": "Rhine Trade Group",
       "pickup_city": "Berlin",
       "delivery_city": "Hamburg",
-      "contract_price": 640,
+      "contract_price": 666,
       "status": "DELIVERED",
-      "scheduled_delivery_at": "2026-04-02T17:00:00Z",
-      "actual_delivery_at": "2026-04-02T16:40:00Z"
+      "scheduled_delivery_at": "2026-11-20T16:39:40Z",
+      "actual_delivery_at": "2026-11-20T16:24:40Z"
     },
     {
-      "load_id": "L-4903",
+      "load_id": "L-5002",
       "client_name": "Alpine Industrial",
       "pickup_city": "München",
       "delivery_city": "Prag",
-      "contract_price": 735,
+      "contract_price": 768,
       "status": "DELIVERED",
-      "scheduled_delivery_at": "2026-04-02T18:00:00Z",
-      "actual_delivery_at": "2026-04-02T18:15:00Z"
+      "scheduled_delivery_at": "2026-11-20T21:24:40Z",
+      "actual_delivery_at": "2026-11-20T21:09:40Z"
     },
     {
-      "load_id": "L-4904",
+      "load_id": "L-5003",
+      "client_name": "Polaris Steel",
+      "pickup_city": "Leipzig",
+      "delivery_city": "Warschau",
+      "contract_price": 1098,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-21T03:44:30Z",
+      "actual_delivery_at": "2026-11-21T04:09:30Z"
+    },
+    {
+      "load_id": "L-5004",
+      "client_name": "Südmetall GmbH",
+      "pickup_city": "Köln",
+      "delivery_city": "Rotterdam",
+      "contract_price": 578,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-22T02:02:25Z",
+      "actual_delivery_at": "2026-11-22T01:47:25Z"
+    },
+    {
+      "load_id": "L-5005",
+      "client_name": "Milano Trade SRL",
+      "pickup_city": "Frankfurt",
+      "delivery_city": "Mailand",
+      "contract_price": 1573,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-22T00:33:52Z",
+      "actual_delivery_at": "2026-11-22T00:18:52Z"
+    },
+    {
+      "load_id": "L-5006",
+      "client_name": "Vienna Foods",
+      "pickup_city": "Dresden",
+      "delivery_city": "Wien",
+      "contract_price": 1052,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-23T00:49:50Z",
+      "actual_delivery_at": "2026-11-23T00:34:50Z"
+    },
+    {
+      "load_id": "L-5007",
+      "client_name": "Delta Cargo AG",
+      "pickup_city": "Kassel",
+      "delivery_city": "Bremen",
+      "contract_price": 640,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-23T01:15:29Z",
+      "actual_delivery_at": "2026-11-23T02:50:29Z"
+    },
+    {
+      "load_id": "L-5008",
+      "client_name": "Helvetia Tech GmbH",
+      "pickup_city": "Stuttgart",
+      "delivery_city": "Zürich",
+      "contract_price": 584,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-22T17:45:00Z",
+      "actual_delivery_at": "2026-11-22T17:30:00Z"
+    },
+    {
+      "load_id": "L-5009",
+      "client_name": "Baltic Retail GmbH",
+      "pickup_city": "Berlin",
+      "delivery_city": "Hamburg",
+      "contract_price": 694,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-23T20:39:40Z",
+      "actual_delivery_at": "2026-11-23T21:04:40Z"
+    },
+    {
+      "load_id": "L-5010",
+      "client_name": "Elbe Pharma Distribution",
+      "pickup_city": "München",
+      "delivery_city": "Prag",
+      "contract_price": 768,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-24T01:24:40Z",
+      "actual_delivery_at": "2026-11-24T03:29:40Z"
+    },
+    {
+      "load_id": "L-5011",
+      "client_name": "Polaris Steel",
+      "pickup_city": "Leipzig",
+      "delivery_city": "Warschau",
+      "contract_price": 1096,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-24T21:44:30Z",
+      "actual_delivery_at": "2026-11-24T21:29:30Z"
+    },
+    {
+      "load_id": "L-5012",
+      "client_name": "NorthGlass BV",
+      "pickup_city": "Köln",
+      "delivery_city": "Rotterdam",
+      "contract_price": 601,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-24T20:02:25Z",
+      "actual_delivery_at": "2026-11-24T19:47:25Z"
+    },
+    {
+      "load_id": "L-5013",
+      "client_name": "Hanseatische Baustoffe",
+      "pickup_city": "Frankfurt",
+      "delivery_city": "Mailand",
+      "contract_price": 1504,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-25T04:33:52Z",
+      "actual_delivery_at": "2026-11-25T04:18:52Z"
+    },
+    {
+      "load_id": "L-5014",
+      "client_name": "Vienna Foods",
+      "pickup_city": "Dresden",
+      "delivery_city": "Wien",
+      "contract_price": 1096,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-26T04:49:50Z",
+      "actual_delivery_at": "2026-11-26T05:24:50Z"
+    },
+    {
+      "load_id": "L-5015",
+      "client_name": "Weser Logistik AG",
+      "pickup_city": "Kassel",
+      "delivery_city": "Bremen",
+      "contract_price": 691,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-25T19:15:29Z",
+      "actual_delivery_at": "2026-11-25T19:00:29Z"
+    },
+    {
+      "load_id": "L-5016",
+      "client_name": "Rhine Trade Group",
+      "pickup_city": "Stuttgart",
+      "delivery_city": "Zürich",
+      "contract_price": 565,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-26T21:45:00Z",
+      "actual_delivery_at": "2026-11-26T23:20:00Z"
+    },
+    {
+      "load_id": "L-5017",
+      "client_name": "Baltic Retail GmbH",
+      "pickup_city": "Berlin",
+      "delivery_city": "Hamburg",
+      "contract_price": 673,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-27T00:39:40Z",
+      "actual_delivery_at": "2026-11-27T00:24:40Z"
+    },
+    {
+      "load_id": "L-5018",
+      "client_name": "Alpine Industrial",
+      "pickup_city": "München",
+      "delivery_city": "Prag",
+      "contract_price": 768,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-26T19:24:40Z",
+      "actual_delivery_at": "2026-11-26T19:49:40Z"
+    },
+    {
+      "load_id": "L-5019",
+      "client_name": "Südmetall GmbH",
+      "pickup_city": "Leipzig",
+      "delivery_city": "Warschau",
+      "contract_price": 1076,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-28T01:44:30Z",
+      "actual_delivery_at": "2026-11-28T01:29:30Z"
+    },
+    {
+      "load_id": "L-5020",
+      "client_name": "NorthGlass BV",
+      "pickup_city": "Köln",
+      "delivery_city": "Rotterdam",
+      "contract_price": 574,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-28T00:02:25Z",
+      "actual_delivery_at": "2026-11-28T00:47:25Z"
+    },
+    {
+      "load_id": "L-5021",
+      "client_name": "Milano Trade SRL",
+      "pickup_city": "Frankfurt",
+      "delivery_city": "Mailand",
+      "contract_price": 1579,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-28T22:33:52Z",
+      "actual_delivery_at": "2026-11-28T22:18:52Z"
+    },
+    {
+      "load_id": "L-5022",
+      "client_name": "Delta Cargo AG",
+      "pickup_city": "Dresden",
+      "delivery_city": "Wien",
+      "contract_price": 1097,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-28T22:49:50Z",
+      "actual_delivery_at": "2026-11-28T22:34:50Z"
+    },
+    {
+      "load_id": "L-5023",
+      "client_name": "Weser Logistik AG",
+      "pickup_city": "Kassel",
+      "delivery_city": "Bremen",
+      "contract_price": 685,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-28T23:15:29Z",
+      "actual_delivery_at": "2026-11-28T23:00:29Z"
+    },
+    {
+      "load_id": "L-5024",
+      "client_name": "Helvetia Tech GmbH",
+      "pickup_city": "Stuttgart",
+      "delivery_city": "Zürich",
+      "contract_price": 623,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-30T01:45:00Z",
+      "actual_delivery_at": "2026-11-30T01:30:00Z"
+    },
+    {
+      "load_id": "L-5025",
+      "client_name": "Elbe Pharma Distribution",
+      "pickup_city": "Berlin",
+      "delivery_city": "Hamburg",
+      "contract_price": 701,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-29T18:39:40Z",
+      "actual_delivery_at": "2026-11-29T18:54:40Z"
+    },
+    {
+      "load_id": "L-5026",
+      "client_name": "Alpine Industrial",
+      "pickup_city": "München",
+      "delivery_city": "Prag",
+      "contract_price": 791,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-11-30T23:24:40Z",
+      "actual_delivery_at": "2026-11-30T23:09:40Z"
+    },
+    {
+      "load_id": "L-5027",
+      "client_name": "Polaris Steel",
+      "pickup_city": "Leipzig",
+      "delivery_city": "Warschau",
+      "contract_price": 1124,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-01T05:44:30Z",
+      "actual_delivery_at": "2026-12-01T05:29:30Z"
+    },
+    {
+      "load_id": "L-5028",
+      "client_name": "Hanseatische Baustoffe",
+      "pickup_city": "Köln",
+      "delivery_city": "Rotterdam",
+      "contract_price": 541,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-01T18:02:25Z",
+      "actual_delivery_at": "2026-12-01T17:47:25Z"
+    },
+    {
+      "load_id": "L-5029",
+      "client_name": "Milano Trade SRL",
+      "pickup_city": "Frankfurt",
+      "delivery_city": "Mailand",
+      "contract_price": 1542,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-02T02:33:52Z",
+      "actual_delivery_at": "2026-12-02T02:18:52Z"
+    },
+    {
+      "load_id": "L-5030",
+      "client_name": "Vienna Foods",
+      "pickup_city": "Dresden",
+      "delivery_city": "Wien",
+      "contract_price": 1038,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-02T02:49:50Z",
+      "actual_delivery_at": "2026-12-02T02:34:50Z"
+    },
+    {
+      "load_id": "L-5031",
+      "client_name": "Rhine Trade Group",
+      "pickup_city": "Kassel",
+      "delivery_city": "Bremen",
+      "contract_price": 635,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-02T17:15:29Z",
+      "actual_delivery_at": "2026-12-02T17:40:29Z"
+    },
+    {
+      "load_id": "L-5032",
+      "client_name": "Helvetia Tech GmbH",
+      "pickup_city": "Stuttgart",
+      "delivery_city": "Zürich",
+      "contract_price": 637,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-02T19:45:00Z",
+      "actual_delivery_at": "2026-12-02T20:30:00Z"
+    },
+    {
+      "load_id": "L-5033",
+      "client_name": "Baltic Retail GmbH",
+      "pickup_city": "Berlin",
+      "delivery_city": "Hamburg",
+      "contract_price": 641,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-03T22:39:40Z",
+      "actual_delivery_at": "2026-12-03T22:24:40Z"
+    },
+    {
+      "load_id": "L-5034",
+      "client_name": "Südmetall GmbH",
+      "pickup_city": "München",
+      "delivery_city": "Prag",
+      "contract_price": 849,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-04T03:24:40Z",
+      "actual_delivery_at": "2026-12-04T04:09:40Z"
+    },
+    {
+      "load_id": "L-5035",
       "client_name": "Polaris Steel",
       "pickup_city": "Leipzig",
       "delivery_city": "Warschau",
       "contract_price": 1085,
-      "status": "IN_TRANSIT",
-      "scheduled_delivery_at": "2026-04-03T19:00:00Z",
-      "actual_delivery_at": null
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-03T23:44:30Z",
+      "actual_delivery_at": "2026-12-04T01:19:30Z"
     },
     {
-      "load_id": "L-4905",
+      "load_id": "L-5036",
       "client_name": "NorthGlass BV",
       "pickup_city": "Köln",
       "delivery_city": "Rotterdam",
-      "contract_price": 530,
+      "contract_price": 552,
       "status": "DELIVERED",
-      "scheduled_delivery_at": "2026-04-01T11:30:00Z",
-      "actual_delivery_at": "2026-04-01T11:10:00Z"
+      "scheduled_delivery_at": "2026-12-04T22:02:25Z",
+      "actual_delivery_at": "2026-12-04T21:47:25Z"
     },
     {
-      "load_id": "L-4906",
-      "client_name": "Milano Trade SRL",
-      "pickup_city": "Frankfurt",
-      "delivery_city": "Mailand",
-      "contract_price": 1375,
-      "status": "DELIVERED",
-      "scheduled_delivery_at": "2026-04-02T21:00:00Z",
-      "actual_delivery_at": "2026-04-02T22:30:00Z"
-    },
-    {
-      "load_id": "L-4907",
-      "client_name": "Vienna Foods",
-      "pickup_city": "Dresden",
-      "delivery_city": "Wien",
-      "contract_price": 975,
-      "status": "DELIVERED",
-      "scheduled_delivery_at": "2026-04-01T17:00:00Z",
-      "actual_delivery_at": "2026-04-01T17:45:00Z"
-    },
-    {
-      "load_id": "L-4908",
-      "client_name": "Rhine Trade Group",
-      "pickup_city": "Berlin",
-      "delivery_city": "Hamburg",
-      "contract_price": 625,
-      "status": "DELIVERED",
-      "scheduled_delivery_at": "2026-04-03T10:30:00Z",
-      "actual_delivery_at": "2026-04-03T10:05:00Z"
-    },
-    {
-      "load_id": "L-4909",
+      "load_id": "L-5037",
       "client_name": "Delta Cargo AG",
       "pickup_city": "Frankfurt",
       "delivery_city": "Mailand",
-      "contract_price": 1525,
+      "contract_price": 1386,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-05T06:33:52Z",
+      "actual_delivery_at": "2026-12-05T06:18:52Z"
+    },
+    {
+      "load_id": "L-5038",
+      "client_name": "Vienna Foods",
+      "pickup_city": "Dresden",
+      "delivery_city": "Wien",
+      "contract_price": 966,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-05T20:49:50Z",
+      "actual_delivery_at": "2026-12-05T20:34:50Z"
+    },
+    {
+      "load_id": "L-5039",
+      "client_name": "Weser Logistik AG",
+      "pickup_city": "Kassel",
+      "delivery_city": "Bremen",
+      "contract_price": 680,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-05T21:15:29Z",
+      "actual_delivery_at": "2026-12-05T21:50:29Z"
+    },
+    {
+      "load_id": "L-5040",
+      "client_name": "Elbe Pharma Distribution",
+      "pickup_city": "Stuttgart",
+      "delivery_city": "Zürich",
+      "contract_price": 654,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-05T23:45:00Z",
+      "actual_delivery_at": "2026-12-06T00:10:00Z"
+    },
+    {
+      "load_id": "L-5041",
+      "client_name": "Baltic Retail GmbH",
+      "pickup_city": "Berlin",
+      "delivery_city": "Hamburg",
+      "contract_price": 666,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-06T16:39:40Z",
+      "actual_delivery_at": "2026-12-06T16:24:40Z"
+    },
+    {
+      "load_id": "L-5042",
+      "client_name": "Alpine Industrial",
+      "pickup_city": "München",
+      "delivery_city": "Prag",
+      "contract_price": 745,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-06T21:24:40Z",
+      "actual_delivery_at": "2026-12-06T21:59:40Z"
+    },
+    {
+      "load_id": "L-5043",
+      "client_name": "Hanseatische Baustoffe",
+      "pickup_city": "Leipzig",
+      "delivery_city": "Warschau",
+      "contract_price": 1122,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-08T03:44:30Z",
+      "actual_delivery_at": "2026-12-08T04:09:30Z"
+    },
+    {
+      "load_id": "L-5044",
+      "client_name": "NorthGlass BV",
+      "pickup_city": "Köln",
+      "delivery_city": "Rotterdam",
+      "contract_price": 593,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-08T02:02:25Z",
+      "actual_delivery_at": "2026-12-08T01:47:25Z"
+    },
+    {
+      "load_id": "L-5045",
+      "client_name": "Milano Trade SRL",
+      "pickup_city": "Frankfurt",
+      "delivery_city": "Mailand",
+      "contract_price": 1418,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-08T00:33:52Z",
+      "actual_delivery_at": "2026-12-08T00:18:52Z"
+    },
+    {
+      "load_id": "L-5046",
+      "client_name": "Rhine Trade Group",
+      "pickup_city": "Dresden",
+      "delivery_city": "Wien",
+      "contract_price": 980,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-09T00:49:50Z",
+      "actual_delivery_at": "2026-12-09T00:34:50Z"
+    },
+    {
+      "load_id": "L-5047",
+      "client_name": "Weser Logistik AG",
+      "pickup_city": "Kassel",
+      "delivery_city": "Bremen",
+      "contract_price": 709,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-09T01:15:29Z",
+      "actual_delivery_at": "2026-12-09T02:00:29Z"
+    },
+    {
+      "load_id": "L-5048",
+      "client_name": "Helvetia Tech GmbH",
+      "pickup_city": "Stuttgart",
+      "delivery_city": "Zürich",
+      "contract_price": 576,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-09T17:45:00Z",
+      "actual_delivery_at": "2026-12-09T17:30:00Z"
+    },
+    {
+      "load_id": "L-5049",
+      "client_name": "Südmetall GmbH",
+      "pickup_city": "Berlin",
+      "delivery_city": "Hamburg",
+      "contract_price": 681,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-09T20:39:40Z",
+      "actual_delivery_at": "2026-12-09T20:24:40Z"
+    },
+    {
+      "load_id": "L-5050",
+      "client_name": "Alpine Industrial",
+      "pickup_city": "München",
+      "delivery_city": "Prag",
+      "contract_price": 743,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-11T01:24:40Z",
+      "actual_delivery_at": "2026-12-11T01:09:40Z"
+    },
+    {
+      "load_id": "L-5051",
+      "client_name": "Polaris Steel",
+      "pickup_city": "Leipzig",
+      "delivery_city": "Warschau",
+      "contract_price": 1228,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-10T21:44:30Z",
+      "actual_delivery_at": "2026-12-10T21:29:30Z"
+    },
+    {
+      "load_id": "L-5052",
+      "client_name": "Delta Cargo AG",
+      "pickup_city": "Köln",
+      "delivery_city": "Rotterdam",
+      "contract_price": 576,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-10T20:02:25Z",
+      "actual_delivery_at": "2026-12-10T21:37:25Z"
+    },
+    {
+      "load_id": "L-5053",
+      "client_name": "Milano Trade SRL",
+      "pickup_city": "Frankfurt",
+      "delivery_city": "Mailand",
+      "contract_price": 1461,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-12T04:33:52Z",
+      "actual_delivery_at": "2026-12-12T04:18:52Z"
+    },
+    {
+      "load_id": "L-5054",
+      "client_name": "Vienna Foods",
+      "pickup_city": "Dresden",
+      "delivery_city": "Wien",
+      "contract_price": 953,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-12T04:49:50Z",
+      "actual_delivery_at": "2026-12-12T06:24:50Z"
+    },
+    {
+      "load_id": "L-5055",
+      "client_name": "Elbe Pharma Distribution",
+      "pickup_city": "Kassel",
+      "delivery_city": "Bremen",
+      "contract_price": 668,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-12T19:15:29Z",
+      "actual_delivery_at": "2026-12-12T19:40:29Z"
+    },
+    {
+      "load_id": "L-5056",
+      "client_name": "Helvetia Tech GmbH",
+      "pickup_city": "Stuttgart",
+      "delivery_city": "Zürich",
+      "contract_price": 602,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-12T21:45:00Z",
+      "actual_delivery_at": "2026-12-12T22:20:00Z"
+    },
+    {
+      "load_id": "L-5057",
+      "client_name": "Baltic Retail GmbH",
+      "pickup_city": "Berlin",
+      "delivery_city": "Hamburg",
+      "contract_price": 637,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-13T00:39:40Z",
+      "actual_delivery_at": "2026-12-13T00:24:40Z"
+    },
+    {
+      "load_id": "L-5058",
+      "client_name": "Hanseatische Baustoffe",
+      "pickup_city": "München",
+      "delivery_city": "Prag",
+      "contract_price": 724,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-13T19:24:40Z",
+      "actual_delivery_at": "2026-12-13T19:09:40Z"
+    },
+    {
+      "load_id": "L-5059",
+      "client_name": "Polaris Steel",
+      "pickup_city": "Leipzig",
+      "delivery_city": "Warschau",
+      "contract_price": 1103,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-14T01:44:30Z",
+      "actual_delivery_at": "2026-12-14T01:29:30Z"
+    },
+    {
+      "load_id": "L-5060",
+      "client_name": "NorthGlass BV",
+      "pickup_city": "Köln",
+      "delivery_city": "Rotterdam",
+      "contract_price": 553,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-15T00:02:25Z",
+      "actual_delivery_at": "2026-12-15T01:17:25Z"
+    },
+    {
+      "load_id": "L-5061",
+      "client_name": "Rhine Trade Group",
+      "pickup_city": "Frankfurt",
+      "delivery_city": "Mailand",
+      "contract_price": 1573,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-14T22:33:52Z",
+      "actual_delivery_at": "2026-12-14T22:58:52Z"
+    },
+    {
+      "load_id": "L-5062",
+      "client_name": "Vienna Foods",
+      "pickup_city": "Dresden",
+      "delivery_city": "Wien",
+      "contract_price": 964,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-14T22:49:50Z",
+      "actual_delivery_at": "2026-12-14T22:34:50Z"
+    },
+    {
+      "load_id": "L-5063",
+      "client_name": "Weser Logistik AG",
+      "pickup_city": "Kassel",
+      "delivery_city": "Bremen",
+      "contract_price": 640,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-15T23:15:29Z",
+      "actual_delivery_at": "2026-12-15T23:30:29Z"
+    },
+    {
+      "load_id": "L-5064",
+      "client_name": "Südmetall GmbH",
+      "pickup_city": "Stuttgart",
+      "delivery_city": "Zürich",
+      "contract_price": 624,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-16T01:45:00Z",
+      "actual_delivery_at": "2026-12-16T01:30:00Z"
+    },
+    {
+      "load_id": "L-5065",
+      "client_name": "Baltic Retail GmbH",
+      "pickup_city": "Berlin",
+      "delivery_city": "Hamburg",
+      "contract_price": 705,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-16T18:39:40Z",
+      "actual_delivery_at": "2026-12-16T18:24:40Z"
+    },
+    {
+      "load_id": "L-5066",
+      "client_name": "Alpine Industrial",
+      "pickup_city": "München",
+      "delivery_city": "Prag",
+      "contract_price": 741,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-16T23:24:40Z",
+      "actual_delivery_at": "2026-12-16T23:09:40Z"
+    },
+    {
+      "load_id": "L-5067",
+      "client_name": "Delta Cargo AG",
+      "pickup_city": "Leipzig",
+      "delivery_city": "Warschau",
+      "contract_price": 1192,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-17T05:44:30Z",
+      "actual_delivery_at": "2026-12-17T05:29:30Z"
+    },
+    {
+      "load_id": "L-5068",
+      "client_name": "NorthGlass BV",
+      "pickup_city": "Köln",
+      "delivery_city": "Rotterdam",
+      "contract_price": 626,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-17T18:02:25Z",
+      "actual_delivery_at": "2026-12-17T17:47:25Z"
+    },
+    {
+      "load_id": "L-5069",
+      "client_name": "Milano Trade SRL",
+      "pickup_city": "Frankfurt",
+      "delivery_city": "Mailand",
+      "contract_price": 1494,
+      "status": "DELIVERED",
+      "scheduled_delivery_at": "2026-12-18T02:33:52Z",
+      "actual_delivery_at": "2026-12-18T02:18:52Z"
+    },
+    {
+      "load_id": "L-5070",
+      "client_name": "Elbe Pharma Distribution",
+      "pickup_city": "Dresden",
+      "delivery_city": "Wien",
+      "contract_price": 1048,
+      "status": "IN_TRANSIT",
+      "scheduled_delivery_at": "2026-12-19T02:49:50Z",
+      "actual_delivery_at": null
+    },
+    {
+      "load_id": "L-5071",
+      "client_name": "Weser Logistik AG",
+      "pickup_city": "Kassel",
+      "delivery_city": "Bremen",
+      "contract_price": 649,
+      "status": "IN_TRANSIT",
+      "scheduled_delivery_at": "2026-12-18T17:15:29Z",
+      "actual_delivery_at": null
+    },
+    {
+      "load_id": "L-5072",
+      "client_name": "Helvetia Tech GmbH",
+      "pickup_city": "Stuttgart",
+      "delivery_city": "Zürich",
+      "contract_price": 658,
       "status": "DELAYED",
-      "scheduled_delivery_at": "2026-04-03T08:30:00Z",
+      "scheduled_delivery_at": "2026-12-19T19:45:00Z",
       "actual_delivery_at": null
     }
   ],
   "trips": [
     {
-      "trip_id": "T-201",
-      "load_id": "L-4902",
+      "trip_id": "T-301",
+      "load_id": "L-5001",
       "driver_id": "D-01",
       "vehicle_id": "V-101",
       "route_name": "Berlin → Hamburg",
       "distance_km": 289,
-      "departure_at": "2026-04-02T08:00:00Z",
-      "arrival_at": "2026-04-02T16:40:00Z",
+      "departure_at": "2026-11-20T11:00:00Z",
+      "arrival_at": "2026-11-20T16:24:40Z",
       "delay_minutes": 0
     },
     {
-      "trip_id": "T-202",
-      "load_id": "L-4903",
+      "trip_id": "T-302",
+      "load_id": "L-5002",
       "driver_id": "D-02",
       "vehicle_id": "V-102",
       "route_name": "München → Prag",
       "distance_km": 382,
-      "departure_at": "2026-04-02T09:00:00Z",
-      "arrival_at": "2026-04-02T18:15:00Z",
-      "delay_minutes": 15
-    },
-    {
-      "trip_id": "T-203",
-      "load_id": "L-4904",
-      "driver_id": "D-02",
-      "vehicle_id": "V-102",
-      "route_name": "Leipzig → Warschau",
-      "distance_km": 573,
-      "departure_at": "2026-04-03T07:10:00Z",
-      "arrival_at": null,
-      "delay_minutes": 120
-    },
-    {
-      "trip_id": "T-204",
-      "load_id": "L-4905",
-      "driver_id": "D-05",
-      "vehicle_id": "V-105",
-      "route_name": "Köln → Rotterdam",
-      "distance_km": 266,
-      "departure_at": "2026-04-01T05:50:00Z",
-      "arrival_at": "2026-04-01T11:10:00Z",
+      "departure_at": "2026-11-20T14:15:00Z",
+      "arrival_at": "2026-11-20T21:09:40Z",
       "delay_minutes": 0
     },
     {
-      "trip_id": "T-205",
-      "load_id": "L-4906",
+      "trip_id": "T-303",
+      "load_id": "L-5003",
       "driver_id": "D-03",
       "vehicle_id": "V-103",
-      "route_name": "Frankfurt → Mailand",
-      "distance_km": 655,
-      "departure_at": "2026-04-02T10:10:00Z",
-      "arrival_at": "2026-04-02T22:30:00Z",
-      "delay_minutes": 90
+      "route_name": "Leipzig → Warschau",
+      "distance_km": 573,
+      "departure_at": "2026-11-20T17:30:00Z",
+      "arrival_at": "2026-11-21T04:09:30Z",
+      "delay_minutes": 25
     },
     {
-      "trip_id": "T-206",
-      "load_id": "L-4907",
+      "trip_id": "T-304",
+      "load_id": "L-5004",
+      "driver_id": "D-04",
+      "vehicle_id": "V-104",
+      "route_name": "Köln → Rotterdam",
+      "distance_km": 266,
+      "departure_at": "2026-11-21T20:45:00Z",
+      "arrival_at": "2026-11-22T01:47:25Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-305",
+      "load_id": "L-5005",
+      "driver_id": "D-05",
+      "vehicle_id": "V-105",
+      "route_name": "Frankfurt → Mailand",
+      "distance_km": 655,
+      "departure_at": "2026-11-21T13:00:00Z",
+      "arrival_at": "2026-11-22T00:18:52Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-306",
+      "load_id": "L-5006",
       "driver_id": "D-06",
       "vehicle_id": "V-106",
       "route_name": "Dresden → Wien",
       "distance_km": 470,
-      "departure_at": "2026-04-01T07:45:00Z",
-      "arrival_at": "2026-04-01T17:45:00Z",
-      "delay_minutes": 45
-    },
-    {
-      "trip_id": "T-207",
-      "load_id": "L-4908",
-      "driver_id": "D-04",
-      "vehicle_id": "V-104",
-      "route_name": "Berlin → Hamburg",
-      "distance_km": 289,
-      "departure_at": "2026-04-03T02:20:00Z",
-      "arrival_at": "2026-04-03T10:05:00Z",
+      "departure_at": "2026-11-22T16:15:00Z",
+      "arrival_at": "2026-11-23T00:34:50Z",
       "delay_minutes": 0
     },
     {
-      "trip_id": "T-208",
-      "load_id": "L-4909",
-      "driver_id": "D-03",
-      "vehicle_id": "V-103",
+      "trip_id": "T-307",
+      "load_id": "L-5007",
+      "driver_id": "D-07",
+      "vehicle_id": "V-107",
+      "route_name": "Kassel → Bremen",
+      "distance_km": 295,
+      "departure_at": "2026-11-22T19:30:00Z",
+      "arrival_at": "2026-11-23T02:50:29Z",
+      "delay_minutes": 95
+    },
+    {
+      "trip_id": "T-308",
+      "load_id": "L-5008",
+      "driver_id": "D-08",
+      "vehicle_id": "V-108",
+      "route_name": "Stuttgart → Zürich",
+      "distance_km": 218,
+      "departure_at": "2026-11-22T12:45:00Z",
+      "arrival_at": "2026-11-22T17:30:00Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-309",
+      "load_id": "L-5009",
+      "driver_id": "D-09",
+      "vehicle_id": "V-109",
+      "route_name": "Berlin → Hamburg",
+      "distance_km": 289,
+      "departure_at": "2026-11-23T15:00:00Z",
+      "arrival_at": "2026-11-23T21:04:40Z",
+      "delay_minutes": 25
+    },
+    {
+      "trip_id": "T-310",
+      "load_id": "L-5010",
+      "driver_id": "D-10",
+      "vehicle_id": "V-110",
+      "route_name": "München → Prag",
+      "distance_km": 382,
+      "departure_at": "2026-11-23T18:15:00Z",
+      "arrival_at": "2026-11-24T03:29:40Z",
+      "delay_minutes": 125
+    },
+    {
+      "trip_id": "T-311",
+      "load_id": "L-5011",
+      "driver_id": "D-11",
+      "vehicle_id": "V-111",
+      "route_name": "Leipzig → Warschau",
+      "distance_km": 573,
+      "departure_at": "2026-11-24T11:30:00Z",
+      "arrival_at": "2026-11-24T21:29:30Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-312",
+      "load_id": "L-5012",
+      "driver_id": "D-12",
+      "vehicle_id": "V-112",
+      "route_name": "Köln → Rotterdam",
+      "distance_km": 266,
+      "departure_at": "2026-11-24T14:45:00Z",
+      "arrival_at": "2026-11-24T19:47:25Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-313",
+      "load_id": "L-5013",
+      "driver_id": "D-01",
+      "vehicle_id": "V-101",
       "route_name": "Frankfurt → Mailand",
       "distance_km": 655,
-      "departure_at": "2026-04-02T19:30:00Z",
+      "departure_at": "2026-11-24T17:00:00Z",
+      "arrival_at": "2026-11-25T04:18:52Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-314",
+      "load_id": "L-5014",
+      "driver_id": "D-02",
+      "vehicle_id": "V-102",
+      "route_name": "Dresden → Wien",
+      "distance_km": 470,
+      "departure_at": "2026-11-25T20:15:00Z",
+      "arrival_at": "2026-11-26T05:24:50Z",
+      "delay_minutes": 35
+    },
+    {
+      "trip_id": "T-315",
+      "load_id": "L-5015",
+      "driver_id": "D-03",
+      "vehicle_id": "V-103",
+      "route_name": "Kassel → Bremen",
+      "distance_km": 295,
+      "departure_at": "2026-11-25T13:30:00Z",
+      "arrival_at": "2026-11-25T19:00:29Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-316",
+      "load_id": "L-5016",
+      "driver_id": "D-04",
+      "vehicle_id": "V-104",
+      "route_name": "Stuttgart → Zürich",
+      "distance_km": 218,
+      "departure_at": "2026-11-26T16:45:00Z",
+      "arrival_at": "2026-11-26T23:20:00Z",
+      "delay_minutes": 95
+    },
+    {
+      "trip_id": "T-317",
+      "load_id": "L-5017",
+      "driver_id": "D-05",
+      "vehicle_id": "V-105",
+      "route_name": "Berlin → Hamburg",
+      "distance_km": 289,
+      "departure_at": "2026-11-26T19:00:00Z",
+      "arrival_at": "2026-11-27T00:24:40Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-318",
+      "load_id": "L-5018",
+      "driver_id": "D-06",
+      "vehicle_id": "V-106",
+      "route_name": "München → Prag",
+      "distance_km": 382,
+      "departure_at": "2026-11-26T12:15:00Z",
+      "arrival_at": "2026-11-26T19:49:40Z",
+      "delay_minutes": 25
+    },
+    {
+      "trip_id": "T-319",
+      "load_id": "L-5019",
+      "driver_id": "D-07",
+      "vehicle_id": "V-107",
+      "route_name": "Leipzig → Warschau",
+      "distance_km": 573,
+      "departure_at": "2026-11-27T15:30:00Z",
+      "arrival_at": "2026-11-28T01:29:30Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-320",
+      "load_id": "L-5020",
+      "driver_id": "D-08",
+      "vehicle_id": "V-108",
+      "route_name": "Köln → Rotterdam",
+      "distance_km": 266,
+      "departure_at": "2026-11-27T18:45:00Z",
+      "arrival_at": "2026-11-28T00:47:25Z",
+      "delay_minutes": 45
+    },
+    {
+      "trip_id": "T-321",
+      "load_id": "L-5021",
+      "driver_id": "D-09",
+      "vehicle_id": "V-109",
+      "route_name": "Frankfurt → Mailand",
+      "distance_km": 655,
+      "departure_at": "2026-11-28T11:00:00Z",
+      "arrival_at": "2026-11-28T22:18:52Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-322",
+      "load_id": "L-5022",
+      "driver_id": "D-10",
+      "vehicle_id": "V-110",
+      "route_name": "Dresden → Wien",
+      "distance_km": 470,
+      "departure_at": "2026-11-28T14:15:00Z",
+      "arrival_at": "2026-11-28T22:34:50Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-323",
+      "load_id": "L-5023",
+      "driver_id": "D-11",
+      "vehicle_id": "V-111",
+      "route_name": "Kassel → Bremen",
+      "distance_km": 295,
+      "departure_at": "2026-11-28T17:30:00Z",
+      "arrival_at": "2026-11-28T23:00:29Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-324",
+      "load_id": "L-5024",
+      "driver_id": "D-12",
+      "vehicle_id": "V-112",
+      "route_name": "Stuttgart → Zürich",
+      "distance_km": 218,
+      "departure_at": "2026-11-29T20:45:00Z",
+      "arrival_at": "2026-11-30T01:30:00Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-325",
+      "load_id": "L-5025",
+      "driver_id": "D-01",
+      "vehicle_id": "V-101",
+      "route_name": "Berlin → Hamburg",
+      "distance_km": 289,
+      "departure_at": "2026-11-29T13:00:00Z",
+      "arrival_at": "2026-11-29T18:54:40Z",
+      "delay_minutes": 15
+    },
+    {
+      "trip_id": "T-326",
+      "load_id": "L-5026",
+      "driver_id": "D-02",
+      "vehicle_id": "V-102",
+      "route_name": "München → Prag",
+      "distance_km": 382,
+      "departure_at": "2026-11-30T16:15:00Z",
+      "arrival_at": "2026-11-30T23:09:40Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-327",
+      "load_id": "L-5027",
+      "driver_id": "D-03",
+      "vehicle_id": "V-103",
+      "route_name": "Leipzig → Warschau",
+      "distance_km": 573,
+      "departure_at": "2026-11-30T19:30:00Z",
+      "arrival_at": "2026-12-01T05:29:30Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-328",
+      "load_id": "L-5028",
+      "driver_id": "D-04",
+      "vehicle_id": "V-104",
+      "route_name": "Köln → Rotterdam",
+      "distance_km": 266,
+      "departure_at": "2026-12-01T12:45:00Z",
+      "arrival_at": "2026-12-01T17:47:25Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-329",
+      "load_id": "L-5029",
+      "driver_id": "D-05",
+      "vehicle_id": "V-105",
+      "route_name": "Frankfurt → Mailand",
+      "distance_km": 655,
+      "departure_at": "2026-12-01T15:00:00Z",
+      "arrival_at": "2026-12-02T02:18:52Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-330",
+      "load_id": "L-5030",
+      "driver_id": "D-06",
+      "vehicle_id": "V-106",
+      "route_name": "Dresden → Wien",
+      "distance_km": 470,
+      "departure_at": "2026-12-01T18:15:00Z",
+      "arrival_at": "2026-12-02T02:34:50Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-331",
+      "load_id": "L-5031",
+      "driver_id": "D-07",
+      "vehicle_id": "V-107",
+      "route_name": "Kassel → Bremen",
+      "distance_km": 295,
+      "departure_at": "2026-12-02T11:30:00Z",
+      "arrival_at": "2026-12-02T17:40:29Z",
+      "delay_minutes": 25
+    },
+    {
+      "trip_id": "T-332",
+      "load_id": "L-5032",
+      "driver_id": "D-08",
+      "vehicle_id": "V-108",
+      "route_name": "Stuttgart → Zürich",
+      "distance_km": 218,
+      "departure_at": "2026-12-02T14:45:00Z",
+      "arrival_at": "2026-12-02T20:30:00Z",
+      "delay_minutes": 45
+    },
+    {
+      "trip_id": "T-333",
+      "load_id": "L-5033",
+      "driver_id": "D-09",
+      "vehicle_id": "V-109",
+      "route_name": "Berlin → Hamburg",
+      "distance_km": 289,
+      "departure_at": "2026-12-03T17:00:00Z",
+      "arrival_at": "2026-12-03T22:24:40Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-334",
+      "load_id": "L-5034",
+      "driver_id": "D-10",
+      "vehicle_id": "V-110",
+      "route_name": "München → Prag",
+      "distance_km": 382,
+      "departure_at": "2026-12-03T20:15:00Z",
+      "arrival_at": "2026-12-04T04:09:40Z",
+      "delay_minutes": 45
+    },
+    {
+      "trip_id": "T-335",
+      "load_id": "L-5035",
+      "driver_id": "D-11",
+      "vehicle_id": "V-111",
+      "route_name": "Leipzig → Warschau",
+      "distance_km": 573,
+      "departure_at": "2026-12-03T13:30:00Z",
+      "arrival_at": "2026-12-04T01:19:30Z",
+      "delay_minutes": 95
+    },
+    {
+      "trip_id": "T-336",
+      "load_id": "L-5036",
+      "driver_id": "D-12",
+      "vehicle_id": "V-112",
+      "route_name": "Köln → Rotterdam",
+      "distance_km": 266,
+      "departure_at": "2026-12-04T16:45:00Z",
+      "arrival_at": "2026-12-04T21:47:25Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-337",
+      "load_id": "L-5037",
+      "driver_id": "D-01",
+      "vehicle_id": "V-101",
+      "route_name": "Frankfurt → Mailand",
+      "distance_km": 655,
+      "departure_at": "2026-12-04T19:00:00Z",
+      "arrival_at": "2026-12-05T06:18:52Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-338",
+      "load_id": "L-5038",
+      "driver_id": "D-02",
+      "vehicle_id": "V-102",
+      "route_name": "Dresden → Wien",
+      "distance_km": 470,
+      "departure_at": "2026-12-05T12:15:00Z",
+      "arrival_at": "2026-12-05T20:34:50Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-339",
+      "load_id": "L-5039",
+      "driver_id": "D-03",
+      "vehicle_id": "V-103",
+      "route_name": "Kassel → Bremen",
+      "distance_km": 295,
+      "departure_at": "2026-12-05T15:30:00Z",
+      "arrival_at": "2026-12-05T21:50:29Z",
+      "delay_minutes": 35
+    },
+    {
+      "trip_id": "T-340",
+      "load_id": "L-5040",
+      "driver_id": "D-04",
+      "vehicle_id": "V-104",
+      "route_name": "Stuttgart → Zürich",
+      "distance_km": 218,
+      "departure_at": "2026-12-05T18:45:00Z",
+      "arrival_at": "2026-12-06T00:10:00Z",
+      "delay_minutes": 25
+    },
+    {
+      "trip_id": "T-341",
+      "load_id": "L-5041",
+      "driver_id": "D-05",
+      "vehicle_id": "V-105",
+      "route_name": "Berlin → Hamburg",
+      "distance_km": 289,
+      "departure_at": "2026-12-06T11:00:00Z",
+      "arrival_at": "2026-12-06T16:24:40Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-342",
+      "load_id": "L-5042",
+      "driver_id": "D-06",
+      "vehicle_id": "V-106",
+      "route_name": "München → Prag",
+      "distance_km": 382,
+      "departure_at": "2026-12-06T14:15:00Z",
+      "arrival_at": "2026-12-06T21:59:40Z",
+      "delay_minutes": 35
+    },
+    {
+      "trip_id": "T-343",
+      "load_id": "L-5043",
+      "driver_id": "D-07",
+      "vehicle_id": "V-107",
+      "route_name": "Leipzig → Warschau",
+      "distance_km": 573,
+      "departure_at": "2026-12-07T17:30:00Z",
+      "arrival_at": "2026-12-08T04:09:30Z",
+      "delay_minutes": 25
+    },
+    {
+      "trip_id": "T-344",
+      "load_id": "L-5044",
+      "driver_id": "D-08",
+      "vehicle_id": "V-108",
+      "route_name": "Köln → Rotterdam",
+      "distance_km": 266,
+      "departure_at": "2026-12-07T20:45:00Z",
+      "arrival_at": "2026-12-08T01:47:25Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-345",
+      "load_id": "L-5045",
+      "driver_id": "D-09",
+      "vehicle_id": "V-109",
+      "route_name": "Frankfurt → Mailand",
+      "distance_km": 655,
+      "departure_at": "2026-12-07T13:00:00Z",
+      "arrival_at": "2026-12-08T00:18:52Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-346",
+      "load_id": "L-5046",
+      "driver_id": "D-10",
+      "vehicle_id": "V-110",
+      "route_name": "Dresden → Wien",
+      "distance_km": 470,
+      "departure_at": "2026-12-08T16:15:00Z",
+      "arrival_at": "2026-12-09T00:34:50Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-347",
+      "load_id": "L-5047",
+      "driver_id": "D-11",
+      "vehicle_id": "V-111",
+      "route_name": "Kassel → Bremen",
+      "distance_km": 295,
+      "departure_at": "2026-12-08T19:30:00Z",
+      "arrival_at": "2026-12-09T02:00:29Z",
+      "delay_minutes": 45
+    },
+    {
+      "trip_id": "T-348",
+      "load_id": "L-5048",
+      "driver_id": "D-12",
+      "vehicle_id": "V-112",
+      "route_name": "Stuttgart → Zürich",
+      "distance_km": 218,
+      "departure_at": "2026-12-09T12:45:00Z",
+      "arrival_at": "2026-12-09T17:30:00Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-349",
+      "load_id": "L-5049",
+      "driver_id": "D-01",
+      "vehicle_id": "V-101",
+      "route_name": "Berlin → Hamburg",
+      "distance_km": 289,
+      "departure_at": "2026-12-09T15:00:00Z",
+      "arrival_at": "2026-12-09T20:24:40Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-350",
+      "load_id": "L-5050",
+      "driver_id": "D-02",
+      "vehicle_id": "V-102",
+      "route_name": "München → Prag",
+      "distance_km": 382,
+      "departure_at": "2026-12-10T18:15:00Z",
+      "arrival_at": "2026-12-11T01:09:40Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-351",
+      "load_id": "L-5051",
+      "driver_id": "D-03",
+      "vehicle_id": "V-103",
+      "route_name": "Leipzig → Warschau",
+      "distance_km": 573,
+      "departure_at": "2026-12-10T11:30:00Z",
+      "arrival_at": "2026-12-10T21:29:30Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-352",
+      "load_id": "L-5052",
+      "driver_id": "D-04",
+      "vehicle_id": "V-104",
+      "route_name": "Köln → Rotterdam",
+      "distance_km": 266,
+      "departure_at": "2026-12-10T14:45:00Z",
+      "arrival_at": "2026-12-10T21:37:25Z",
+      "delay_minutes": 95
+    },
+    {
+      "trip_id": "T-353",
+      "load_id": "L-5053",
+      "driver_id": "D-05",
+      "vehicle_id": "V-105",
+      "route_name": "Frankfurt → Mailand",
+      "distance_km": 655,
+      "departure_at": "2026-12-11T17:00:00Z",
+      "arrival_at": "2026-12-12T04:18:52Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-354",
+      "load_id": "L-5054",
+      "driver_id": "D-06",
+      "vehicle_id": "V-106",
+      "route_name": "Dresden → Wien",
+      "distance_km": 470,
+      "departure_at": "2026-12-11T20:15:00Z",
+      "arrival_at": "2026-12-12T06:24:50Z",
+      "delay_minutes": 95
+    },
+    {
+      "trip_id": "T-355",
+      "load_id": "L-5055",
+      "driver_id": "D-07",
+      "vehicle_id": "V-107",
+      "route_name": "Kassel → Bremen",
+      "distance_km": 295,
+      "departure_at": "2026-12-12T13:30:00Z",
+      "arrival_at": "2026-12-12T19:40:29Z",
+      "delay_minutes": 25
+    },
+    {
+      "trip_id": "T-356",
+      "load_id": "L-5056",
+      "driver_id": "D-08",
+      "vehicle_id": "V-108",
+      "route_name": "Stuttgart → Zürich",
+      "distance_km": 218,
+      "departure_at": "2026-12-12T16:45:00Z",
+      "arrival_at": "2026-12-12T22:20:00Z",
+      "delay_minutes": 35
+    },
+    {
+      "trip_id": "T-357",
+      "load_id": "L-5057",
+      "driver_id": "D-09",
+      "vehicle_id": "V-109",
+      "route_name": "Berlin → Hamburg",
+      "distance_km": 289,
+      "departure_at": "2026-12-12T19:00:00Z",
+      "arrival_at": "2026-12-13T00:24:40Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-358",
+      "load_id": "L-5058",
+      "driver_id": "D-10",
+      "vehicle_id": "V-110",
+      "route_name": "München → Prag",
+      "distance_km": 382,
+      "departure_at": "2026-12-13T12:15:00Z",
+      "arrival_at": "2026-12-13T19:09:40Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-359",
+      "load_id": "L-5059",
+      "driver_id": "D-11",
+      "vehicle_id": "V-111",
+      "route_name": "Leipzig → Warschau",
+      "distance_km": 573,
+      "departure_at": "2026-12-13T15:30:00Z",
+      "arrival_at": "2026-12-14T01:29:30Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-360",
+      "load_id": "L-5060",
+      "driver_id": "D-12",
+      "vehicle_id": "V-112",
+      "route_name": "Köln → Rotterdam",
+      "distance_km": 266,
+      "departure_at": "2026-12-14T18:45:00Z",
+      "arrival_at": "2026-12-15T01:17:25Z",
+      "delay_minutes": 75
+    },
+    {
+      "trip_id": "T-361",
+      "load_id": "L-5061",
+      "driver_id": "D-01",
+      "vehicle_id": "V-101",
+      "route_name": "Frankfurt → Mailand",
+      "distance_km": 655,
+      "departure_at": "2026-12-14T11:00:00Z",
+      "arrival_at": "2026-12-14T22:58:52Z",
+      "delay_minutes": 25
+    },
+    {
+      "trip_id": "T-362",
+      "load_id": "L-5062",
+      "driver_id": "D-02",
+      "vehicle_id": "V-102",
+      "route_name": "Dresden → Wien",
+      "distance_km": 470,
+      "departure_at": "2026-12-14T14:15:00Z",
+      "arrival_at": "2026-12-14T22:34:50Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-363",
+      "load_id": "L-5063",
+      "driver_id": "D-03",
+      "vehicle_id": "V-103",
+      "route_name": "Kassel → Bremen",
+      "distance_km": 295,
+      "departure_at": "2026-12-15T17:30:00Z",
+      "arrival_at": "2026-12-15T23:30:29Z",
+      "delay_minutes": 15
+    },
+    {
+      "trip_id": "T-364",
+      "load_id": "L-5064",
+      "driver_id": "D-04",
+      "vehicle_id": "V-104",
+      "route_name": "Stuttgart → Zürich",
+      "distance_km": 218,
+      "departure_at": "2026-12-15T20:45:00Z",
+      "arrival_at": "2026-12-16T01:30:00Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-365",
+      "load_id": "L-5065",
+      "driver_id": "D-05",
+      "vehicle_id": "V-105",
+      "route_name": "Berlin → Hamburg",
+      "distance_km": 289,
+      "departure_at": "2026-12-16T13:00:00Z",
+      "arrival_at": "2026-12-16T18:24:40Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-366",
+      "load_id": "L-5066",
+      "driver_id": "D-06",
+      "vehicle_id": "V-106",
+      "route_name": "München → Prag",
+      "distance_km": 382,
+      "departure_at": "2026-12-16T16:15:00Z",
+      "arrival_at": "2026-12-16T23:09:40Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-367",
+      "load_id": "L-5067",
+      "driver_id": "D-07",
+      "vehicle_id": "V-107",
+      "route_name": "Leipzig → Warschau",
+      "distance_km": 573,
+      "departure_at": "2026-12-16T19:30:00Z",
+      "arrival_at": "2026-12-17T05:29:30Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-368",
+      "load_id": "L-5068",
+      "driver_id": "D-08",
+      "vehicle_id": "V-108",
+      "route_name": "Köln → Rotterdam",
+      "distance_km": 266,
+      "departure_at": "2026-12-17T12:45:00Z",
+      "arrival_at": "2026-12-17T17:47:25Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-369",
+      "load_id": "L-5069",
+      "driver_id": "D-09",
+      "vehicle_id": "V-109",
+      "route_name": "Frankfurt → Mailand",
+      "distance_km": 655,
+      "departure_at": "2026-12-17T15:00:00Z",
+      "arrival_at": "2026-12-18T02:18:52Z",
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-370",
+      "load_id": "L-5070",
+      "driver_id": "D-10",
+      "vehicle_id": "V-110",
+      "route_name": "Dresden → Wien",
+      "distance_km": 470,
+      "departure_at": "2026-12-18T18:15:00Z",
       "arrival_at": null,
-      "delay_minutes": 540
+      "delay_minutes": 0
+    },
+    {
+      "trip_id": "T-371",
+      "load_id": "L-5071",
+      "driver_id": "D-11",
+      "vehicle_id": "V-111",
+      "route_name": "Kassel → Bremen",
+      "distance_km": 295,
+      "departure_at": "2026-12-18T11:30:00Z",
+      "arrival_at": null,
+      "delay_minutes": 95
+    },
+    {
+      "trip_id": "T-372",
+      "load_id": "L-5072",
+      "driver_id": "D-12",
+      "vehicle_id": "V-112",
+      "route_name": "Stuttgart → Zürich",
+      "distance_km": 218,
+      "departure_at": "2026-12-19T14:45:00Z",
+      "arrival_at": null,
+      "delay_minutes": 360
     }
   ],
   "fuel_events": [
     {
-      "fuel_event_id": "F-801",
-      "trip_id": "T-201",
+      "fuel_event_id": "F-901",
+      "trip_id": "T-301",
       "vehicle_id": "V-101",
-      "date": "2026-04-02",
-      "liters": 96,
-      "total_cost": 176
-    },
-    {
-      "fuel_event_id": "F-802",
-      "trip_id": "T-202",
-      "vehicle_id": "V-102",
-      "date": "2026-04-02",
-      "liters": 118,
-      "total_cost": 214
-    },
-    {
-      "fuel_event_id": "F-803",
-      "trip_id": "T-203",
-      "vehicle_id": "V-102",
-      "date": "2026-04-03",
-      "liters": 170,
-      "total_cost": 308
-    },
-    {
-      "fuel_event_id": "F-804",
-      "trip_id": "T-204",
-      "vehicle_id": "V-105",
-      "date": "2026-04-01",
+      "date": "2026-11-20",
       "liters": 88,
-      "total_cost": 159
+      "total_cost": 165
     },
     {
-      "fuel_event_id": "F-805",
-      "trip_id": "T-205",
+      "fuel_event_id": "F-902",
+      "trip_id": "T-302",
+      "vehicle_id": "V-102",
+      "date": "2026-11-20",
+      "liters": 132,
+      "total_cost": 243
+    },
+    {
+      "fuel_event_id": "F-903",
+      "trip_id": "T-303",
       "vehicle_id": "V-103",
-      "date": "2026-04-02",
-      "liters": 212,
-      "total_cost": 396
+      "date": "2026-11-20",
+      "liters": 200,
+      "total_cost": 365
     },
     {
-      "fuel_event_id": "F-806",
-      "trip_id": "T-206",
+      "fuel_event_id": "F-904",
+      "trip_id": "T-304",
+      "vehicle_id": "V-104",
+      "date": "2026-11-21",
+      "liters": 83,
+      "total_cost": 154
+    },
+    {
+      "fuel_event_id": "F-905",
+      "trip_id": "T-305",
+      "vehicle_id": "V-105",
+      "date": "2026-11-21",
+      "liters": 201,
+      "total_cost": 359
+    },
+    {
+      "fuel_event_id": "F-906",
+      "trip_id": "T-306",
       "vehicle_id": "V-106",
-      "date": "2026-04-01",
-      "liters": 161,
+      "date": "2026-11-22",
+      "liters": 157,
+      "total_cost": 293
+    },
+    {
+      "fuel_event_id": "F-907",
+      "trip_id": "T-307",
+      "vehicle_id": "V-107",
+      "date": "2026-11-22",
+      "liters": 91,
+      "total_cost": 169
+    },
+    {
+      "fuel_event_id": "F-908",
+      "trip_id": "T-308",
+      "vehicle_id": "V-108",
+      "date": "2026-11-22",
+      "liters": 70,
+      "total_cost": 131
+    },
+    {
+      "fuel_event_id": "F-909",
+      "trip_id": "T-309",
+      "vehicle_id": "V-109",
+      "date": "2026-11-23",
+      "liters": 91,
+      "total_cost": 166
+    },
+    {
+      "fuel_event_id": "F-910",
+      "trip_id": "T-310",
+      "vehicle_id": "V-110",
+      "date": "2026-11-23",
+      "liters": 122,
+      "total_cost": 224
+    },
+    {
+      "fuel_event_id": "F-911",
+      "trip_id": "T-311",
+      "vehicle_id": "V-111",
+      "date": "2026-11-24",
+      "liters": 188,
+      "total_cost": 335
+    },
+    {
+      "fuel_event_id": "F-912",
+      "trip_id": "T-312",
+      "vehicle_id": "V-112",
+      "date": "2026-11-24",
+      "liters": 85,
+      "total_cost": 152
+    },
+    {
+      "fuel_event_id": "F-913",
+      "trip_id": "T-313",
+      "vehicle_id": "V-101",
+      "date": "2026-11-24",
+      "liters": 213,
+      "total_cost": 382
+    },
+    {
+      "fuel_event_id": "F-914",
+      "trip_id": "T-314",
+      "vehicle_id": "V-102",
+      "date": "2026-11-25",
+      "liters": 157,
       "total_cost": 287
     },
     {
-      "fuel_event_id": "F-807",
-      "trip_id": "T-207",
-      "vehicle_id": "V-104",
-      "date": "2026-04-03",
-      "liters": 97,
-      "total_cost": 178
+      "fuel_event_id": "F-915",
+      "trip_id": "T-315",
+      "vehicle_id": "V-103",
+      "date": "2026-11-25",
+      "liters": 89,
+      "total_cost": 163
     },
     {
-      "fuel_event_id": "F-808",
-      "trip_id": "T-208",
+      "fuel_event_id": "F-916",
+      "trip_id": "T-316",
+      "vehicle_id": "V-104",
+      "date": "2026-11-26",
+      "liters": 71,
+      "total_cost": 133
+    },
+    {
+      "fuel_event_id": "F-917",
+      "trip_id": "T-317",
+      "vehicle_id": "V-105",
+      "date": "2026-11-26",
+      "liters": 89,
+      "total_cost": 159
+    },
+    {
+      "fuel_event_id": "F-918",
+      "trip_id": "T-318",
+      "vehicle_id": "V-106",
+      "date": "2026-11-26",
+      "liters": 117,
+      "total_cost": 217
+    },
+    {
+      "fuel_event_id": "F-919",
+      "trip_id": "T-319",
+      "vehicle_id": "V-107",
+      "date": "2026-11-27",
+      "liters": 178,
+      "total_cost": 321
+    },
+    {
+      "fuel_event_id": "F-920",
+      "trip_id": "T-320",
+      "vehicle_id": "V-108",
+      "date": "2026-11-27",
+      "liters": 92,
+      "total_cost": 169
+    },
+    {
+      "fuel_event_id": "F-921",
+      "trip_id": "T-321",
+      "vehicle_id": "V-109",
+      "date": "2026-11-28",
+      "liters": 205,
+      "total_cost": 368
+    },
+    {
+      "fuel_event_id": "F-922",
+      "trip_id": "T-322",
+      "vehicle_id": "V-110",
+      "date": "2026-11-28",
+      "liters": 161,
+      "total_cost": 301
+    },
+    {
+      "fuel_event_id": "F-923",
+      "trip_id": "T-323",
+      "vehicle_id": "V-111",
+      "date": "2026-11-28",
+      "liters": 97,
+      "total_cost": 176
+    },
+    {
+      "fuel_event_id": "F-924",
+      "trip_id": "T-324",
+      "vehicle_id": "V-112",
+      "date": "2026-11-29",
+      "liters": 76,
+      "total_cost": 139
+    },
+    {
+      "fuel_event_id": "F-925",
+      "trip_id": "T-325",
+      "vehicle_id": "V-101",
+      "date": "2026-11-29",
+      "liters": 96,
+      "total_cost": 173
+    },
+    {
+      "fuel_event_id": "F-926",
+      "trip_id": "T-326",
+      "vehicle_id": "V-102",
+      "date": "2026-11-30",
+      "liters": 133,
+      "total_cost": 237
+    },
+    {
+      "fuel_event_id": "F-927",
+      "trip_id": "T-327",
       "vehicle_id": "V-103",
-      "date": "2026-04-03",
-      "liters": 238,
-      "total_cost": 445
+      "date": "2026-11-30",
+      "liters": 179,
+      "total_cost": 319
+    },
+    {
+      "fuel_event_id": "F-928",
+      "trip_id": "T-328",
+      "vehicle_id": "V-104",
+      "date": "2026-12-01",
+      "liters": 86,
+      "total_cost": 159
+    },
+    {
+      "fuel_event_id": "F-929",
+      "trip_id": "T-329",
+      "vehicle_id": "V-105",
+      "date": "2026-12-01",
+      "liters": 221,
+      "total_cost": 396
+    },
+    {
+      "fuel_event_id": "F-930",
+      "trip_id": "T-330",
+      "vehicle_id": "V-106",
+      "date": "2026-12-01",
+      "liters": 162,
+      "total_cost": 290
+    },
+    {
+      "fuel_event_id": "F-931",
+      "trip_id": "T-331",
+      "vehicle_id": "V-107",
+      "date": "2026-12-02",
+      "liters": 94,
+      "total_cost": 175
+    },
+    {
+      "fuel_event_id": "F-932",
+      "trip_id": "T-332",
+      "vehicle_id": "V-108",
+      "date": "2026-12-02",
+      "liters": 67,
+      "total_cost": 121
+    },
+    {
+      "fuel_event_id": "F-933",
+      "trip_id": "T-333",
+      "vehicle_id": "V-109",
+      "date": "2026-12-03",
+      "liters": 94,
+      "total_cost": 169
+    },
+    {
+      "fuel_event_id": "F-934",
+      "trip_id": "T-334",
+      "vehicle_id": "V-110",
+      "date": "2026-12-03",
+      "liters": 116,
+      "total_cost": 218
+    },
+    {
+      "fuel_event_id": "F-935",
+      "trip_id": "T-335",
+      "vehicle_id": "V-111",
+      "date": "2026-12-03",
+      "liters": 179,
+      "total_cost": 329
+    },
+    {
+      "fuel_event_id": "F-936",
+      "trip_id": "T-336",
+      "vehicle_id": "V-112",
+      "date": "2026-12-04",
+      "liters": 92,
+      "total_cost": 165
+    },
+    {
+      "fuel_event_id": "F-937",
+      "trip_id": "T-337",
+      "vehicle_id": "V-101",
+      "date": "2026-12-04",
+      "liters": 215,
+      "total_cost": 389
+    },
+    {
+      "fuel_event_id": "F-938",
+      "trip_id": "T-338",
+      "vehicle_id": "V-102",
+      "date": "2026-12-05",
+      "liters": 157,
+      "total_cost": 284
+    },
+    {
+      "fuel_event_id": "F-939",
+      "trip_id": "T-339",
+      "vehicle_id": "V-103",
+      "date": "2026-12-05",
+      "liters": 101,
+      "total_cost": 181
+    },
+    {
+      "fuel_event_id": "F-940",
+      "trip_id": "T-340",
+      "vehicle_id": "V-104",
+      "date": "2026-12-05",
+      "liters": 67,
+      "total_cost": 126
+    },
+    {
+      "fuel_event_id": "F-941",
+      "trip_id": "T-341",
+      "vehicle_id": "V-105",
+      "date": "2026-12-06",
+      "liters": 95,
+      "total_cost": 177
+    },
+    {
+      "fuel_event_id": "F-942",
+      "trip_id": "T-342",
+      "vehicle_id": "V-106",
+      "date": "2026-12-06",
+      "liters": 123,
+      "total_cost": 221
+    },
+    {
+      "fuel_event_id": "F-943",
+      "trip_id": "T-343",
+      "vehicle_id": "V-107",
+      "date": "2026-12-07",
+      "liters": 186,
+      "total_cost": 344
+    },
+    {
+      "fuel_event_id": "F-944",
+      "trip_id": "T-344",
+      "vehicle_id": "V-108",
+      "date": "2026-12-07",
+      "liters": 86,
+      "total_cost": 157
+    },
+    {
+      "fuel_event_id": "F-945",
+      "trip_id": "T-345",
+      "vehicle_id": "V-109",
+      "date": "2026-12-07",
+      "liters": 209,
+      "total_cost": 382
+    },
+    {
+      "fuel_event_id": "F-946",
+      "trip_id": "T-346",
+      "vehicle_id": "V-110",
+      "date": "2026-12-08",
+      "liters": 158,
+      "total_cost": 290
+    },
+    {
+      "fuel_event_id": "F-947",
+      "trip_id": "T-347",
+      "vehicle_id": "V-111",
+      "date": "2026-12-08",
+      "liters": 96,
+      "total_cost": 180
+    },
+    {
+      "fuel_event_id": "F-948",
+      "trip_id": "T-348",
+      "vehicle_id": "V-112",
+      "date": "2026-12-09",
+      "liters": 75,
+      "total_cost": 137
+    },
+    {
+      "fuel_event_id": "F-949",
+      "trip_id": "T-349",
+      "vehicle_id": "V-101",
+      "date": "2026-12-09",
+      "liters": 97,
+      "total_cost": 179
+    },
+    {
+      "fuel_event_id": "F-950",
+      "trip_id": "T-350",
+      "vehicle_id": "V-102",
+      "date": "2026-12-10",
+      "liters": 131,
+      "total_cost": 235
+    },
+    {
+      "fuel_event_id": "F-951",
+      "trip_id": "T-351",
+      "vehicle_id": "V-103",
+      "date": "2026-12-10",
+      "liters": 182,
+      "total_cost": 338
+    },
+    {
+      "fuel_event_id": "F-952",
+      "trip_id": "T-352",
+      "vehicle_id": "V-104",
+      "date": "2026-12-10",
+      "liters": 83,
+      "total_cost": 149
+    },
+    {
+      "fuel_event_id": "F-953",
+      "trip_id": "T-353",
+      "vehicle_id": "V-105",
+      "date": "2026-12-11",
+      "liters": 197,
+      "total_cost": 358
+    },
+    {
+      "fuel_event_id": "F-954",
+      "trip_id": "T-354",
+      "vehicle_id": "V-106",
+      "date": "2026-12-11",
+      "liters": 149,
+      "total_cost": 278
+    },
+    {
+      "fuel_event_id": "F-955",
+      "trip_id": "T-355",
+      "vehicle_id": "V-107",
+      "date": "2026-12-12",
+      "liters": 93,
+      "total_cost": 169
+    },
+    {
+      "fuel_event_id": "F-956",
+      "trip_id": "T-356",
+      "vehicle_id": "V-108",
+      "date": "2026-12-12",
+      "liters": 75,
+      "total_cost": 134
+    },
+    {
+      "fuel_event_id": "F-957",
+      "trip_id": "T-357",
+      "vehicle_id": "V-109",
+      "date": "2026-12-12",
+      "liters": 91,
+      "total_cost": 168
+    },
+    {
+      "fuel_event_id": "F-958",
+      "trip_id": "T-358",
+      "vehicle_id": "V-110",
+      "date": "2026-12-13",
+      "liters": 129,
+      "total_cost": 233
+    },
+    {
+      "fuel_event_id": "F-959",
+      "trip_id": "T-359",
+      "vehicle_id": "V-111",
+      "date": "2026-12-13",
+      "liters": 191,
+      "total_cost": 354
+    },
+    {
+      "fuel_event_id": "F-960",
+      "trip_id": "T-360",
+      "vehicle_id": "V-112",
+      "date": "2026-12-14",
+      "liters": 81,
+      "total_cost": 152
+    },
+    {
+      "fuel_event_id": "F-961",
+      "trip_id": "T-361",
+      "vehicle_id": "V-101",
+      "date": "2026-12-14",
+      "liters": 212,
+      "total_cost": 387
+    },
+    {
+      "fuel_event_id": "F-962",
+      "trip_id": "T-362",
+      "vehicle_id": "V-102",
+      "date": "2026-12-14",
+      "liters": 161,
+      "total_cost": 293
+    },
+    {
+      "fuel_event_id": "F-963",
+      "trip_id": "T-363",
+      "vehicle_id": "V-103",
+      "date": "2026-12-15",
+      "liters": 99,
+      "total_cost": 184
+    },
+    {
+      "fuel_event_id": "F-964",
+      "trip_id": "T-364",
+      "vehicle_id": "V-104",
+      "date": "2026-12-15",
+      "liters": 71,
+      "total_cost": 127
+    },
+    {
+      "fuel_event_id": "F-965",
+      "trip_id": "T-365",
+      "vehicle_id": "V-105",
+      "date": "2026-12-16",
+      "liters": 91,
+      "total_cost": 167
+    },
+    {
+      "fuel_event_id": "F-966",
+      "trip_id": "T-366",
+      "vehicle_id": "V-106",
+      "date": "2026-12-16",
+      "liters": 121,
+      "total_cost": 223
+    },
+    {
+      "fuel_event_id": "F-967",
+      "trip_id": "T-367",
+      "vehicle_id": "V-107",
+      "date": "2026-12-16",
+      "liters": 195,
+      "total_cost": 352
+    },
+    {
+      "fuel_event_id": "F-968",
+      "trip_id": "T-368",
+      "vehicle_id": "V-108",
+      "date": "2026-12-17",
+      "liters": 80,
+      "total_cost": 146
+    },
+    {
+      "fuel_event_id": "F-969",
+      "trip_id": "T-369",
+      "vehicle_id": "V-109",
+      "date": "2026-12-17",
+      "liters": 227,
+      "total_cost": 419
+    },
+    {
+      "fuel_event_id": "F-970",
+      "trip_id": "T-370",
+      "vehicle_id": "V-110",
+      "date": "2026-12-18",
+      "liters": 148,
+      "total_cost": 270
+    },
+    {
+      "fuel_event_id": "F-971",
+      "trip_id": "T-371",
+      "vehicle_id": "V-111",
+      "date": "2026-12-18",
+      "liters": 92,
+      "total_cost": 166
+    },
+    {
+      "fuel_event_id": "F-972",
+      "trip_id": "T-372",
+      "vehicle_id": "V-112",
+      "date": "2026-12-19",
+      "liters": 68,
+      "total_cost": 127
     }
   ],
   "cost_summary": [
     {
-      "trip_id": "T-201",
-      "fuel_cost": 176,
-      "toll_cost": 88,
-      "driver_cost": 210,
-      "maintenance_cost": 45,
+      "trip_id": "T-301",
+      "fuel_cost": 165,
+      "toll_cost": 77,
+      "driver_cost": 232,
+      "maintenance_cost": 38,
       "penalty_cost": 0
     },
     {
-      "trip_id": "T-202",
-      "fuel_cost": 214,
-      "toll_cost": 94,
-      "driver_cost": 240,
-      "maintenance_cost": 52,
+      "trip_id": "T-302",
+      "fuel_cost": 243,
+      "toll_cost": 102,
+      "driver_cost": 260,
+      "maintenance_cost": 50,
       "penalty_cost": 0
     },
     {
-      "trip_id": "T-203",
-      "fuel_cost": 308,
-      "toll_cost": 126,
-      "driver_cost": 295,
-      "maintenance_cost": 68,
-      "penalty_cost": 90
+      "trip_id": "T-303",
+      "fuel_cost": 365,
+      "toll_cost": 160,
+      "driver_cost": 317,
+      "maintenance_cost": 74,
+      "penalty_cost": 0
     },
     {
-      "trip_id": "T-204",
-      "fuel_cost": 159,
-      "toll_cost": 61,
-      "driver_cost": 180,
+      "trip_id": "T-304",
+      "fuel_cost": 154,
+      "toll_cost": 71,
+      "driver_cost": 225,
       "maintenance_cost": 35,
       "penalty_cost": 0
     },
     {
-      "trip_id": "T-205",
-      "fuel_cost": 396,
-      "toll_cost": 168,
-      "driver_cost": 340,
-      "maintenance_cost": 84,
-      "penalty_cost": 140
-    },
-    {
-      "trip_id": "T-206",
-      "fuel_cost": 287,
-      "toll_cost": 122,
-      "driver_cost": 290,
-      "maintenance_cost": 58,
-      "penalty_cost": 40
-    },
-    {
-      "trip_id": "T-207",
-      "fuel_cost": 178,
-      "toll_cost": 87,
-      "driver_cost": 205,
-      "maintenance_cost": 41,
+      "trip_id": "T-305",
+      "fuel_cost": 359,
+      "toll_cost": 174,
+      "driver_cost": 342,
+      "maintenance_cost": 85,
       "penalty_cost": 0
     },
     {
-      "trip_id": "T-208",
-      "fuel_cost": 445,
+      "trip_id": "T-306",
+      "fuel_cost": 293,
+      "toll_cost": 130,
+      "driver_cost": 286,
+      "maintenance_cost": 61,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-307",
+      "fuel_cost": 169,
+      "toll_cost": 79,
+      "driver_cost": 234,
+      "maintenance_cost": 38,
+      "penalty_cost": 105
+    },
+    {
+      "trip_id": "T-308",
+      "fuel_cost": 131,
+      "toll_cost": 54,
+      "driver_cost": 210,
+      "maintenance_cost": 28,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-309",
+      "fuel_cost": 166,
+      "toll_cost": 73,
+      "driver_cost": 232,
+      "maintenance_cost": 38,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-310",
+      "fuel_cost": 224,
+      "toll_cost": 99,
+      "driver_cost": 260,
+      "maintenance_cost": 50,
+      "penalty_cost": 138
+    },
+    {
+      "trip_id": "T-311",
+      "fuel_cost": 335,
+      "toll_cost": 162,
+      "driver_cost": 317,
+      "maintenance_cost": 74,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-312",
+      "fuel_cost": 152,
+      "toll_cost": 70,
+      "driver_cost": 225,
+      "maintenance_cost": 35,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-313",
+      "fuel_cost": 382,
+      "toll_cost": 167,
+      "driver_cost": 342,
+      "maintenance_cost": 85,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-314",
+      "fuel_cost": 287,
+      "toll_cost": 130,
+      "driver_cost": 286,
+      "maintenance_cost": 61,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-315",
+      "fuel_cost": 163,
+      "toll_cost": 80,
+      "driver_cost": 234,
+      "maintenance_cost": 38,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-316",
+      "fuel_cost": 133,
+      "toll_cost": 53,
+      "driver_cost": 210,
+      "maintenance_cost": 28,
+      "penalty_cost": 105
+    },
+    {
+      "trip_id": "T-317",
+      "fuel_cost": 159,
+      "toll_cost": 78,
+      "driver_cost": 232,
+      "maintenance_cost": 38,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-318",
+      "fuel_cost": 217,
+      "toll_cost": 95,
+      "driver_cost": 260,
+      "maintenance_cost": 50,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-319",
+      "fuel_cost": 321,
+      "toll_cost": 157,
+      "driver_cost": 317,
+      "maintenance_cost": 74,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-320",
+      "fuel_cost": 169,
+      "toll_cost": 64,
+      "driver_cost": 225,
+      "maintenance_cost": 35,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-321",
+      "fuel_cost": 368,
+      "toll_cost": 185,
+      "driver_cost": 342,
+      "maintenance_cost": 85,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-322",
+      "fuel_cost": 301,
+      "toll_cost": 115,
+      "driver_cost": 286,
+      "maintenance_cost": 61,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-323",
+      "fuel_cost": 176,
+      "toll_cost": 72,
+      "driver_cost": 234,
+      "maintenance_cost": 38,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-324",
+      "fuel_cost": 139,
+      "toll_cost": 62,
+      "driver_cost": 210,
+      "maintenance_cost": 28,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-325",
+      "fuel_cost": 173,
+      "toll_cost": 71,
+      "driver_cost": 232,
+      "maintenance_cost": 38,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-326",
+      "fuel_cost": 237,
+      "toll_cost": 106,
+      "driver_cost": 260,
+      "maintenance_cost": 50,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-327",
+      "fuel_cost": 319,
+      "toll_cost": 161,
+      "driver_cost": 317,
+      "maintenance_cost": 74,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-328",
+      "fuel_cost": 159,
+      "toll_cost": 72,
+      "driver_cost": 225,
+      "maintenance_cost": 35,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-329",
+      "fuel_cost": 396,
       "toll_cost": 170,
-      "driver_cost": 360,
-      "maintenance_cost": 92,
-      "penalty_cost": 180
+      "driver_cost": 342,
+      "maintenance_cost": 85,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-330",
+      "fuel_cost": 290,
+      "toll_cost": 114,
+      "driver_cost": 286,
+      "maintenance_cost": 61,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-331",
+      "fuel_cost": 175,
+      "toll_cost": 80,
+      "driver_cost": 234,
+      "maintenance_cost": 38,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-332",
+      "fuel_cost": 121,
+      "toll_cost": 62,
+      "driver_cost": 210,
+      "maintenance_cost": 28,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-333",
+      "fuel_cost": 169,
+      "toll_cost": 73,
+      "driver_cost": 232,
+      "maintenance_cost": 38,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-334",
+      "fuel_cost": 218,
+      "toll_cost": 109,
+      "driver_cost": 260,
+      "maintenance_cost": 50,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-335",
+      "fuel_cost": 329,
+      "toll_cost": 155,
+      "driver_cost": 317,
+      "maintenance_cost": 74,
+      "penalty_cost": 105
+    },
+    {
+      "trip_id": "T-336",
+      "fuel_cost": 165,
+      "toll_cost": 75,
+      "driver_cost": 225,
+      "maintenance_cost": 35,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-337",
+      "fuel_cost": 389,
+      "toll_cost": 165,
+      "driver_cost": 342,
+      "maintenance_cost": 85,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-338",
+      "fuel_cost": 284,
+      "toll_cost": 121,
+      "driver_cost": 286,
+      "maintenance_cost": 61,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-339",
+      "fuel_cost": 181,
+      "toll_cost": 76,
+      "driver_cost": 234,
+      "maintenance_cost": 38,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-340",
+      "fuel_cost": 126,
+      "toll_cost": 59,
+      "driver_cost": 210,
+      "maintenance_cost": 28,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-341",
+      "fuel_cost": 177,
+      "toll_cost": 79,
+      "driver_cost": 232,
+      "maintenance_cost": 38,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-342",
+      "fuel_cost": 221,
+      "toll_cost": 100,
+      "driver_cost": 260,
+      "maintenance_cost": 50,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-343",
+      "fuel_cost": 344,
+      "toll_cost": 164,
+      "driver_cost": 317,
+      "maintenance_cost": 74,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-344",
+      "fuel_cost": 157,
+      "toll_cost": 76,
+      "driver_cost": 225,
+      "maintenance_cost": 35,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-345",
+      "fuel_cost": 382,
+      "toll_cost": 173,
+      "driver_cost": 342,
+      "maintenance_cost": 85,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-346",
+      "fuel_cost": 290,
+      "toll_cost": 130,
+      "driver_cost": 286,
+      "maintenance_cost": 61,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-347",
+      "fuel_cost": 180,
+      "toll_cost": 72,
+      "driver_cost": 234,
+      "maintenance_cost": 38,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-348",
+      "fuel_cost": 137,
+      "toll_cost": 58,
+      "driver_cost": 210,
+      "maintenance_cost": 28,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-349",
+      "fuel_cost": 179,
+      "toll_cost": 76,
+      "driver_cost": 232,
+      "maintenance_cost": 38,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-350",
+      "fuel_cost": 235,
+      "toll_cost": 102,
+      "driver_cost": 260,
+      "maintenance_cost": 50,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-351",
+      "fuel_cost": 338,
+      "toll_cost": 155,
+      "driver_cost": 317,
+      "maintenance_cost": 74,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-352",
+      "fuel_cost": 149,
+      "toll_cost": 75,
+      "driver_cost": 225,
+      "maintenance_cost": 35,
+      "penalty_cost": 105
+    },
+    {
+      "trip_id": "T-353",
+      "fuel_cost": 358,
+      "toll_cost": 180,
+      "driver_cost": 342,
+      "maintenance_cost": 85,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-354",
+      "fuel_cost": 278,
+      "toll_cost": 116,
+      "driver_cost": 286,
+      "maintenance_cost": 61,
+      "penalty_cost": 105
+    },
+    {
+      "trip_id": "T-355",
+      "fuel_cost": 169,
+      "toll_cost": 83,
+      "driver_cost": 234,
+      "maintenance_cost": 38,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-356",
+      "fuel_cost": 134,
+      "toll_cost": 55,
+      "driver_cost": 210,
+      "maintenance_cost": 28,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-357",
+      "fuel_cost": 168,
+      "toll_cost": 78,
+      "driver_cost": 232,
+      "maintenance_cost": 38,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-358",
+      "fuel_cost": 233,
+      "toll_cost": 105,
+      "driver_cost": 260,
+      "maintenance_cost": 50,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-359",
+      "fuel_cost": 354,
+      "toll_cost": 163,
+      "driver_cost": 317,
+      "maintenance_cost": 74,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-360",
+      "fuel_cost": 152,
+      "toll_cost": 71,
+      "driver_cost": 225,
+      "maintenance_cost": 35,
+      "penalty_cost": 82
+    },
+    {
+      "trip_id": "T-361",
+      "fuel_cost": 387,
+      "toll_cost": 174,
+      "driver_cost": 342,
+      "maintenance_cost": 85,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-362",
+      "fuel_cost": 293,
+      "toll_cost": 118,
+      "driver_cost": 286,
+      "maintenance_cost": 61,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-363",
+      "fuel_cost": 184,
+      "toll_cost": 82,
+      "driver_cost": 234,
+      "maintenance_cost": 38,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-364",
+      "fuel_cost": 127,
+      "toll_cost": 57,
+      "driver_cost": 210,
+      "maintenance_cost": 28,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-365",
+      "fuel_cost": 167,
+      "toll_cost": 77,
+      "driver_cost": 232,
+      "maintenance_cost": 38,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-366",
+      "fuel_cost": 223,
+      "toll_cost": 94,
+      "driver_cost": 260,
+      "maintenance_cost": 50,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-367",
+      "fuel_cost": 352,
+      "toll_cost": 148,
+      "driver_cost": 317,
+      "maintenance_cost": 74,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-368",
+      "fuel_cost": 146,
+      "toll_cost": 75,
+      "driver_cost": 225,
+      "maintenance_cost": 35,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-369",
+      "fuel_cost": 419,
+      "toll_cost": 168,
+      "driver_cost": 342,
+      "maintenance_cost": 85,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-370",
+      "fuel_cost": 270,
+      "toll_cost": 125,
+      "driver_cost": 286,
+      "maintenance_cost": 61,
+      "penalty_cost": 0
+    },
+    {
+      "trip_id": "T-371",
+      "fuel_cost": 166,
+      "toll_cost": 83,
+      "driver_cost": 234,
+      "maintenance_cost": 38,
+      "penalty_cost": 105
+    },
+    {
+      "trip_id": "T-372",
+      "fuel_cost": 127,
+      "toll_cost": 53,
+      "driver_cost": 210,
+      "maintenance_cost": 28,
+      "penalty_cost": 396
     }
   ]
 }
