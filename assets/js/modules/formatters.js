@@ -19,7 +19,7 @@ export function euro(value) {
 }
 
 export function percent(value) {
-  return `${Number(value || 0).toFixed(1)}%`;
+  return `${Number(value || 0).toFixed(1).replace(".", ",")} %`;
 }
 
 export function dayLabel(dateIso) {

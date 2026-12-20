@@ -153,7 +153,7 @@ export function buildImportedDataset(_baseData, rows) {
     const arrivalAt = row.arrival_at || "";
     const scheduledDeliveryAt = row.scheduled_delivery_at || arrivalAt || "";
     const actualDeliveryAt = normalizeStatus(row.status) === "DELIVERED" ? arrivalAt : "";
-    const routeName = row.route_name || `${pickupCity} -> ${deliveryCity}`;
+    const routeName = row.route_name || `${pickupCity} → ${deliveryCity}`;
     const fuelDate = row.fuel_date || departureAt.slice(0, 10) || "2026-04-04";
 
     loads.push({
@@ -218,7 +218,7 @@ function renderImportPreview(rows) {
 
   const clientCount = new Set(rows.map((row) => row.client_name || "")).size;
   const laneCount = new Set(
-    rows.map((row) => row.route_name || `${row.pickup_city || "Unbekannt"} -> ${row.delivery_city || "Unbekannt"}`),
+    rows.map((row) => row.route_name || `${row.pickup_city || "Unbekannt"} → ${row.delivery_city || "Unbekannt"}`),
   ).size;
   const driverCount = new Set(rows.map((row) => row.driver_name || "")).size;
   const revenue = rows.reduce((sum, row) => sum + numberValue(row.contract_price, 0), 0);

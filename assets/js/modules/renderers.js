@@ -31,7 +31,7 @@ export function renderRoutes(dashboardData) {
           <div
             class="route-margin"
             title="${route.costComplete ? "Vollständige Kostendaten" : "Vorläufig: optionale Kostendaten fehlen"}"
-          >${route.costComplete ? "" : "vorl. "}${route.margin.toFixed(1)}%</div>
+          >${route.costComplete ? "" : "vorl. "}${route.margin.toFixed(1).replace(".", ",")} %</div>
         </div>
       `,
     )
@@ -126,7 +126,7 @@ export function renderFuelTrend(dashboardData) {
         timeZone: "UTC",
       }).format(new Date(`${item.date}T00:00:00Z`));
       const delta = average ? ((item.value - average) / average) * 100 : 0;
-      const deltaText = `${delta >= 0 ? "+" : ""}${delta.toFixed(1)}% zum Durchschnitt`;
+      const deltaText = `${delta >= 0 ? "+" : ""}${delta.toFixed(1).replace(".", ",")} % zum Durchschnitt`;
       const litersText =
         item.liters === null
           ? "Liter: Keine Daten"
@@ -191,7 +191,7 @@ export function renderDrivers(dashboardData) {
           <td>${driver.distance}</td>
           <td>${driver.onTime}</td>
           <td>${driver.delay}</td>
-          <td>${driver.fuel === null ? "Keine Daten" : driver.fuel.toFixed(1) + " L"}</td>
+          <td>${driver.fuel === null ? "Keine Daten" : driver.fuel.toFixed(1).replace(".", ",") + " L"}</td>
           <td>${driver.incidents}</td>
           <td><strong class="${statusClass}">${driver.status}</strong></td>
         </tr>
@@ -322,7 +322,7 @@ function renderLoadDetailContent(load) {
       </div>
       <div>
         <span>${marginLabel}</span>
-        <strong class="${load.marginPct >= 12 ? "ok" : "watch"}">${load.marginPct.toFixed(1)}%</strong>
+        <strong class="${load.marginPct >= 12 ? "ok" : "watch"}">${load.marginPct.toFixed(1).replace(".", ",")} %</strong>
       </div>
     </div>
 
