@@ -1,3 +1,11 @@
+.footer-link-button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
 .footer-link-button:hover,
 .footer-link-button:focus-visible { color: var(--green); }
 
@@ -30,7 +38,9 @@
   color: #f2f8f5;
   cursor: pointer;
 }
-.consent-accept { border-color: #b9f45d; background: #b9f45d; color: #102017; }
+.consent-button:hover,
+.consent-button:focus-visible { border-color: rgb(255 255 255 / 55%); background: rgb(255 255 255 / 10%); }
+.consent-accept { border-color: rgb(255 255 255 / 24%); background: transparent; color: #f2f8f5; }
 .legal-page { min-height: 70vh; }
 .legal-copy { max-width: 820px; }
 .legal-copy h2 { margin-top: 34px; }
