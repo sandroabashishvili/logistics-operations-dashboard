@@ -131,20 +131,25 @@
 .spark {
   display: flex;
   align-items: end;
-  gap: 10px;
+  gap: 4px;
   height: 220px;
   margin-top: 18px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
 }
 
 .spark-col {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: end;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   cursor: help;
-  border-radius: 10px;
+  border-radius: 8px;
   transition: background-color 180ms ease, transform 180ms ease;
 }
 
@@ -157,7 +162,8 @@
 
 .spark-bar {
   width: 100%;
-  border-radius: 14px 14px 4px 4px;
+  max-width: 18px;
+  border-radius: 6px 6px 3px 3px;
   background: linear-gradient(180deg, rgba(94, 155, 255, 0.95), rgba(75, 214, 255, 0.82));
   transition: filter 180ms ease, box-shadow 180ms ease;
 }
@@ -170,7 +176,26 @@
 
 .spark-label {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 900px) {
+  .spark {
+    gap: 2px;
+  }
+
+  .spark-label {
+    font-size: 9px;
+  }
+
+  .spark-col:not(:nth-child(5n + 1)) .spark-label {
+    visibility: hidden;
+  }
 }
 
 .fuel-notes {

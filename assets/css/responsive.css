@@ -307,6 +307,16 @@
     white-space: normal;
     overflow-wrap: anywhere;
   }
+
+  .table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
 }
 
 /* WEBSITE-ESSENTIALS-MOTION */

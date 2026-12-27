@@ -34,7 +34,7 @@ assert(dashboard.drivers.every((driver) => typeof driver.delay === "string"));
 assert(dashboard.kpis.some((item) => item.label === "Umsatz abgeschlossener Transporte"));
 assert(dashboard.kpis.some((item) => item.label === "Fahrzeuge mit Status Aktiv"));
 assert(dashboard.utilization.some((item) => item.key === "ACTIVE" && item.label === "Aktiv"));
-assert.equal(dashboard.fuelTrend.length, 3);
+assert.equal(dashboard.fuelTrend.length, 30);
 assert(dashboard.risks.every((item) => !item.tags.includes("Niedrige Marge")));
 
 const parsed = parseCsv(sampleCsv);

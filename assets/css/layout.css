@@ -90,6 +90,8 @@
 .panel,
 .kpi-card {
   padding: 20px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .panel-wide {
